@@ -1,0 +1,1518 @@
+/* ==========================================================================
+   The AC Lab — Museum-Grade Editorial Luxury Homepage Redesign
+   Luminous White · Warm Gallery Ivory · Champagne Gold · Subtle Emerald
+   Features: Floating Cutout Products + Embossed Patent Certificate Pedestal
+   ========================================================================== */
+
+:root {
+  --teal-800: #0b5d56;
+  --teal-900: #0d3d37;
+  --teal-950: #092c28;
+  --gold: #9a702c;
+  --gold-mid: #b88e44;
+  --gold-bright: #d4b06a;
+  --gold-bg: #fcf8ee;
+  --gold-line: #e7d6b0;
+  --ivory: #fbfaf6;
+  --pearl: #f6f7f5;
+  --ink-2: #364945;
+  --line-soft: #e7ece9;
+  --line-strong: #d4ded9;
+  --shadow-sm: 0 4px 18px -10px rgba(15, 36, 32, 0.08);
+  --shadow-soft: 0 22px 54px -26px rgba(15, 36, 32, 0.14);
+  --shadow-hover: 0 32px 68px -26px rgba(15, 36, 32, 0.2);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: #ffffff;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Minimal Scroll Progress Hairline ---------- */
+.acw-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 2147480000;
+  background: linear-gradient(90deg, #0f766e 0%, #c9a157 100%);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* ---------- Welcome Screen ---------- */
+.welcome {
+  background: #0d2b27;
+}
+
+.welcome-shade {
+  background:
+    radial-gradient(ellipse 72% 60% at 50% 42%, rgba(12, 42, 38, 0.18), rgba(9, 30, 27, 0.64) 80%),
+    linear-gradient(125deg, rgba(9, 32, 29, 0.7), rgba(11, 56, 50, 0.32) 55%, rgba(9, 32, 29, 0.54)),
+    linear-gradient(0deg, rgba(8, 28, 25, 0.74), transparent 36%);
+}
+
+.welcome-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-block: 24px;
+}
+
+.welcome-location {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.welcome-copy .eyebrow {
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f3f7f6;
+  backdrop-filter: blur(12px);
+  gap: 10px;
+}
+
+.welcome-copy .eyebrow::before {
+  width: 16px;
+  background: var(--gold-bright);
+}
+
+.welcome-title {
+  text-shadow: 0 14px 44px rgba(0, 20, 18, 0.34);
+}
+
+.welcome-sub {
+  letter-spacing: 0.01em;
+  max-width: 44ch;
+  color: rgba(244, 248, 247, 0.9);
+}
+
+.language-choices {
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.language-choice {
+  border-radius: 999px;
+  padding: 15px 28px;
+  min-width: 186px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  font-weight: 550;
+  transition: transform 0.3s var(--ease-out), background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.3s;
+}
+
+.language-choice:first-child {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--teal-900);
+  box-shadow: 0 14px 32px -14px rgba(0, 20, 18, 0.45);
+}
+
+.language-choice:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--teal-900);
+  box-shadow: 0 18px 36px -12px rgba(0, 20, 18, 0.5);
+}
+
+.language-choice svg { transition: transform 0.28s var(--ease-out); }
+.language-choice:hover svg { transform: translateX(4px); }
+
+.welcome-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+}
+
+/* ---------- Pure White Frosted Sticky Header ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: 0 6px 24px -18px rgba(15, 34, 30, 0.14);
+}
+
+.aclab-logo {
+  box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.12);
+  transition: transform 0.3s var(--ease-out);
+}
+.wordmark:hover .aclab-logo { transform: scale(1.04); }
+
+.nav-link::after,
+.reward-toggle::after {
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f766e, #c9a157);
+}
+
+.reward-menu {
+  border-radius: 16px;
+  padding: 8px;
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 20px 48px -18px rgba(13, 44, 40, 0.18);
+  backdrop-filter: blur(18px);
+}
+.reward-menu a {
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.reward-menu a:hover {
+  background: #f2f7f6;
+  color: var(--teal-800);
+  transform: translateX(2px);
+}
+
+.locale-switch {
+  background: #f3f6f5;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.locale-switch span { display: none; }
+.locale-switch button {
+  min-height: 28px;
+  min-width: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  opacity: 0.68;
+  transition: background 0.2s, color 0.2s, opacity 0.2s, box-shadow 0.2s;
+}
+.locale-switch button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--ink);
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Hero Carousel ---------- */
+.hero { background: #0d2b27; }
+.hero-image { transform: scale(1.045); transition: transform 7s var(--ease-out); }
+.hero-slide.is-active .hero-image { transform: scale(1); }
+.hero-slide::after {
+  background:
+    linear-gradient(100deg, rgba(10, 32, 29, 0.78) 0%, rgba(12, 48, 43, 0.34) 56%, rgba(10, 32, 29, 0.18) 100%),
+    linear-gradient(0deg, rgba(8, 28, 25, 0.74) 0%, transparent 46%);
+}
+
+.hero-content .eyebrow,
+.hero-content .hero-title,
+.hero-content .hero-desc,
+.hero-content .text-link {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.hero-slide.is-active .hero-content .eyebrow { opacity: 1; transform: none; transition-delay: 0.06s; }
+.hero-slide.is-active .hero-content .hero-title { opacity: 1; transform: none; transition-delay: 0.15s; }
+.hero-slide.is-active .hero-content .hero-desc { opacity: 1; transform: none; transition-delay: 0.24s; }
+.hero-slide.is-active .hero-content .text-link { opacity: 1; transform: none; transition-delay: 0.32s; }
+
+.hero-content .eyebrow {
+  padding: 6px 15px 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f3f7f6;
+  backdrop-filter: blur(10px);
+}
+.hero-content .eyebrow::before { width: 15px; background: var(--gold-bright); }
+.hero-title { text-shadow: 0 12px 38px rgba(0, 20, 18, 0.28); }
+.hero-title span:last-child { color: #dceee9; }
+
+.hero-content .text-link {
+  margin-top: 30px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-weight: 550;
+  gap: 14px;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+.hero-content .text-link:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--teal-900);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(0, 20, 18, 0.45);
+}
+
+.circle-button {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.36);
+  transition: transform 0.25s var(--ease-out), background 0.25s, color 0.25s;
+}
+.circle-button:hover { transform: scale(1.06); background: #ffffff; border-color: #ffffff; color: var(--teal-900); }
+.carousel-dot { transition: width 0.3s var(--ease-out); }
+.carousel-dot::after { height: 2.5px; border-radius: 999px; }
+.carousel-dot[aria-pressed="true"] { width: 36px; }
+.carousel-dot[aria-pressed="true"]::after { background: #ffffff; }
+
+/* ---------- Introduction, Pillars & Research Bento ---------- */
+.introduction {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 38% at 92% 10%, rgba(231, 214, 176, 0.16), transparent 65%),
+    #ffffff;
+  padding-block: clamp(68px, 7.5vw, 114px);
+}
+.intro-title em {
+  color: var(--teal-700);
+  position: relative;
+}
+
+.home-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 38px;
+  padding: 18px 24px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fcfbf8 0%, #f6f7f4 100%);
+  border: 1px solid #e9e4d9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 30px -22px rgba(24, 34, 30, 0.14);
+}
+.home-pillar-list { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-right: auto; }
+.home-pillar { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 550; color: var(--ink); }
+.home-pillar-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  background: #ffffff;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px -3px rgba(154, 112, 44, 0.25);
+}
+.home-pillar-sep { width: 1px; height: 15px; background: #e3ded2; }
+.home-team-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid #162220;
+  background: #162220;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 22px -12px rgba(18, 30, 28, 0.45);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+.home-team-pill svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out); }
+.home-team-pill:hover {
+  background: var(--teal-800);
+  border-color: var(--teal-800);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px rgba(11, 93, 86, 0.5);
+}
+.home-team-pill:hover svg { transform: translateX(4px); }
+
+.lab-bento { gap: 18px; margin-top: 28px; }
+.bento-card {
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid #e7e8e4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    var(--shadow-sm);
+  transition: transform 0.42s var(--ease-out), box-shadow 0.42s var(--ease-out), border-color 0.25s;
+}
+.bento-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 70px -28px rgba(15, 36, 32, 0.22);
+  border-color: #d7cfb9;
+}
+.bento-card-image { transition: transform 0.8s var(--ease-out); }
+.bento-card:hover .bento-card-image { transform: scale(1.045); }
+.bento-methods {
+  background:
+    radial-gradient(rgba(15, 118, 110, 0.1) 1px, transparent 1px),
+    linear-gradient(155deg, #f6f9f8 0%, #eef4f2 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+.bento-lab::after {
+  background: linear-gradient(0deg, rgba(10, 34, 30, 0.88) 0%, rgba(12, 48, 43, 0.45) 50%, rgba(12, 48, 43, 0.08) 100%);
+}
+.bento-kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+.bento-methods .bento-kicker,
+.bento-genomics .bento-kicker { background: rgba(15, 118, 110, 0.08); color: var(--teal-800); }
+.bento-more {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(8px);
+  align-self: flex-start;
+  font-weight: 500;
+  gap: 10px;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.bento-lab:hover .bento-more { background: #ffffff; border-color: #ffffff; color: var(--teal-900); }
+.bento-arrow { width: 32px; height: 32px; transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out); }
+.bento-card:hover .bento-arrow { background: #ffffff; border-color: #ffffff; color: var(--teal-900); transform: scale(1.06); }
+.bento-genomics:hover .bento-arrow,
+.bento-methods:hover .bento-arrow { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+.bento-icon { width: 50px; height: 50px; border-radius: 14px; background: #ffffff; border: 1px solid var(--line-soft); display: grid; place-items: center; }
+.bento-icon svg { width: 26px; height: 26px; }
+
+/* ==========================================================================
+   THE ROYAL EXHIBITION — RESEARCH -> EMBOSSED PATENT -> FLOATING CUTOUT PRODUCT
+   Pure Luminous Ivory & Champagne Gold Luxury Gallery (Sculpted 3D Museum Plinth)
+   ========================================================================== */
+.acw-gallery {
+  position: relative;
+  padding-block: clamp(76px, 8vw, 122px);
+  background:
+    radial-gradient(ellipse 62% 46% at 14% 12%, rgba(232, 212, 166, 0.3), transparent 66%),
+    radial-gradient(ellipse 52% 44% at 88% 84%, rgba(196, 228, 222, 0.32), transparent 66%),
+    radial-gradient(ellipse 46% 36% at 50% 48%, rgba(255, 252, 242, 0.8), transparent 72%),
+    linear-gradient(180deg, #fcfaf5 0%, #ffffff 52%, #f9f7f1 100%);
+  border-top: 1px solid #ebe4d5;
+  border-bottom: 1px solid #ebe4d5;
+  color: var(--ink);
+  overflow: hidden;
+}
+/* Subtle fine architectural grid texture along the top gallery wall */
+.acw-gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(184, 142, 68, 0.11) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 45%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 45%);
+  pointer-events: none;
+}
+.acw-gallery > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.acw-gal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: 34px;
+}
+
+.acw-gal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.acw-gal-eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+}
+html:lang(th) .acw-gal-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.acw-gal-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+  color: #162220;
+}
+html:lang(th) .acw-gal-title {
+  font-family: var(--thai-display, "Noto Serif Thai", serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.3vw, 44px);
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+}
+.acw-gal-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+html:lang(th) .acw-gal-title em {
+  font-style: normal;
+  background: linear-gradient(125deg, #8b6220 0%, #b88e44 65%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.acw-gal-lede {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  font-size: 14.5px;
+  color: #566663;
+  line-height: 1.75;
+}
+
+/* Monumental Architectural Numbers */
+.acw-gal-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 28px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 250, 245, 0.96) 100%);
+  border: 1px solid #e7decb;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 16px 38px -24px rgba(48, 38, 18, 0.22);
+  backdrop-filter: blur(10px);
+}
+.acw-stat-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.acw-stat-unit strong {
+  font-family: var(--display);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+  color: #162220;
+  font-variant-numeric: tabular-nums;
+}
+.acw-stat-unit.is-gold strong { color: var(--gold); }
+.acw-stat-unit.is-teal strong { color: #0f766e; }
+.acw-stat-unit span {
+  font-size: 11.5px;
+  color: #667572;
+  white-space: nowrap;
+}
+.acw-stat-div {
+  width: 1px;
+  height: 36px;
+  background: #ebe5d8;
+}
+
+/* ---------- GRAND SPOTLIGHT PEDESTAL (Floating Cutout Product + Embossed Patent Certificate) ---------- */
+.acw-stage {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.08fr) minmax(320px, 0.92fr);
+  border-radius: 32px;
+  background: #ffffff;
+  border: 1px solid #e5dcc9;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 3px 10px rgba(24, 30, 28, 0.03),
+    0 40px 90px -42px rgba(42, 34, 18, 0.26);
+  overflow: hidden;
+  transition: box-shadow 0.45s var(--ease-out), border-color 0.35s;
+}
+.acw-stage:hover {
+  border-color: #d9caa8;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 4px 14px rgba(24, 30, 28, 0.04),
+    0 48px 98px -40px rgba(42, 34, 18, 0.3);
+}
+
+/* Left Pedestal: True Interactive 3D Museum Studio Stage */
+.acw-pedestal {
+  position: relative;
+  min-height: 520px;
+  padding: clamp(28px, 3.2vw, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 56% 42% at 62% 22%, rgba(255, 255, 255, 0.96), transparent 62%),
+    radial-gradient(ellipse 74% 62% at 56% 52%, #fffefb 0%, #f8f3e7 56%, #ede4d1 100%);
+  border-right: 1px solid #ebe3d3;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.acw-pedestal:active {
+  cursor: grabbing;
+}
+
+/* Sunlit Architectural Museum Arch Niche behind 3D Stage */
+.acw-pedestal::before {
+  content: "";
+  position: absolute;
+  width: 392px;
+  height: 444px;
+  border-radius: 220px 220px 28px 28px;
+  border: 1px solid rgba(184, 142, 68, 0.3);
+  box-shadow:
+    inset 0 0 0 8px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 9px rgba(184, 142, 68, 0.14),
+    0 24px 60px -36px rgba(154, 112, 44, 0.25);
+  background:
+    radial-gradient(circle at 52% 32%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 252, 244, 0.52) 58%, rgba(240, 231, 210, 0.12) 100%);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Soft Warm Sunlight Beam from Top-Right */
+.acw-pedestal::after {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -70px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 243, 214, 0.65) 0%, rgba(255, 248, 232, 0.18) 45%, transparent 72%);
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Dynamic 3D Floor Shadow reacting to 3D tilt (--rx, --ry) */
+.acw-floor-shadow {
+  position: absolute;
+  bottom: 66px;
+  left: 61%;
+  width: 196px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 24, 16, 0.32) 0%, rgba(28, 24, 16, 0.11) 52%, transparent 76%);
+  filter: blur(5px);
+  z-index: 3;
+  pointer-events: none;
+  transform: translate3d(calc(-50% + var(--sx, 0px)), 0, 0) scale(var(--ss, 1));
+  transition: transform 0.12s ease-out;
+}
+
+/* Sculpted Alabaster & Brushed Gold 3D Exhibition Plinth Disc */
+.acw-plinth {
+  position: absolute;
+  right: 12px;
+  bottom: 18px;
+  width: 266px;
+  height: 64px;
+  z-index: 1;
+  transform: translateZ(4px);
+  pointer-events: none;
+}
+.acw-plinth-top {
+  position: absolute;
+  inset: 0 0 18px 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 64% 58% at 45% 42%, #ffffff 0%, #f8f4ea 64%, #e9dec8 100%);
+  border: 1.5px solid rgba(196, 158, 86, 0.55);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(176, 138, 68, 0.2),
+    0 14px 28px -10px rgba(48, 36, 14, 0.28);
+}
+.acw-plinth-side {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 22px;
+  height: 24px;
+  border-radius: 0 0 130px 130px / 0 0 24px 24px;
+  background: linear-gradient(90deg, #dfd2b5 0%, #faf6ec 26%, #ffffff 48%, #e9dec5 76%, #cbb68a 100%);
+  border: 1px solid rgba(184, 142, 68, 0.36);
+  border-top: 0;
+  box-shadow: 0 16px 32px -12px rgba(42, 30, 12, 0.32);
+  z-index: -1;
+}
+
+/* Luminous Aura Halo Directly Behind the Cutout Product */
+.acw-product-aura {
+  position: absolute;
+  right: 20px;
+  top: 46px;
+  width: 256px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.94) 0%, rgba(244, 229, 194, 0.36) 48%, transparent 72%);
+  filter: blur(12px);
+  transform: translateZ(16px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 3D Transform Scene Root */
+.acw-stage-composition {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 490px;
+  height: 416px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+
+/* Subtle Double 3D Gold Orbital Rings on Back Plane */
+.acw-orbit-ring {
+  position: absolute;
+  width: 316px;
+  height: 316px;
+  right: 6px;
+  top: 46px;
+  border-radius: 50%;
+  border: 1px dashed rgba(184, 142, 68, 0.38);
+  transform: translateZ(-42px) rotateX(68deg);
+  pointer-events: none;
+  animation: acw-ring-spin 30s linear infinite;
+}
+.acw-orbit-ring::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 118, 110, 0.16);
+}
+@keyframes acw-ring-spin {
+  from { transform: translateZ(-42px) rotateX(68deg) rotateZ(0deg); }
+  to { transform: translateZ(-42px) rotateX(68deg) rotateZ(360deg); }
+}
+
+/* EMBOSSED IVORY & GOLD OFFICIAL PETTY-PATENT CERTIFICATE PLAQUE (3D Back-Mid Plane) */
+.acw-cert {
+  position: absolute;
+  left: 4px;
+  top: 26px;
+  width: 248px;
+  padding: 21px 19px 19px;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.9), transparent 55%),
+    linear-gradient(155deg, #fffefb 0%, #f9f2e1 55%, #f4ead2 100%);
+  border: 1px solid #d9c28f;
+  box-shadow:
+    inset 0 0 0 4px #fffefb,
+    inset 0 0 0 5px rgba(184, 142, 68, 0.38),
+    -3px 4px 0 #e5d5b1,
+    0 30px 56px -22px rgba(48, 36, 14, 0.34);
+  transform: translateZ(-24px) rotate(-4deg);
+  transform-style: preserve-3d;
+  transition: box-shadow 0.4s var(--ease-out);
+  z-index: 2;
+}
+.acw-cert::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2.5px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, #c79c4c 25%, #f3dea9 50%, #c79c4c 75%, transparent);
+}
+.acw-cert::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  background: radial-gradient(280px circle at var(--gx, 35%) var(--gy, 25%), rgba(255, 255, 255, 0.65), transparent 62%);
+  pointer-events: none;
+}
+
+.acw-cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(184, 142, 68, 0.25);
+}
+.acw-cert-crest {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.acw-cert-org {
+  text-align: right;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f6b2d;
+  line-height: 1.35;
+}
+.acw-cert-kind {
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c5c22;
+}
+.acw-cert-no {
+  margin-top: 3px;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(125deg, #1b2422 0%, #5c4317 65%, #9a702c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.acw-cert-no.is-long {
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+.acw-cert-title {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: #465450;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.acw-cert-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(184, 142, 68, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.acw-cert-date {
+  font-size: 9.5px;
+  color: #776951;
+  line-height: 1.35;
+}
+.acw-cert-date strong {
+  display: block;
+  color: #3a3122;
+  font-size: 10.5px;
+}
+.acw-foil-seal {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  transform: translateZ(14px);
+  filter: drop-shadow(0 6px 10px rgba(154, 112, 44, 0.36));
+}
+
+/* TRUE 3D FLOATING REAL CUTOUT PRODUCT (Front 3D Plane + Volumetric Depth Shadow) */
+.acw-product-float {
+  position: absolute;
+  right: 10px;
+  bottom: 42px;
+  width: 274px;
+  height: 348px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 4;
+  transform-style: preserve-3d;
+  transform: translateZ(64px);
+  animation: acw-fade-rise 0.58s var(--ease-out);
+  pointer-events: none;
+}
+@keyframes acw-fade-rise {
+  from { opacity: 0; transform: translate3d(0, 20px, 28px) scale(0.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 64px) scale(1); }
+}
+
+.acw-product-bob {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: acw-levitate 5.6s ease-in-out infinite;
+}
+@keyframes acw-levitate {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Real transparent-cutout WebP product with directional 3D studio drop-shadow + crisp highlight */
+.acw-product-float img.acw-real-cutout {
+  max-width: 96%;
+  max-height: 336px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform: translateZ(16px);
+  filter:
+    drop-shadow(calc(var(--dx, -8px)) 28px 28px rgba(24, 26, 22, 0.3))
+    drop-shadow(0 6px 10px rgba(24, 26, 22, 0.16))
+    contrast(1.03) saturate(1.04);
+  transition: filter 0.14s ease-out;
+}
+.acw-product-float svg.acw-vessel {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  filter: drop-shadow(calc(var(--dx, -8px)) 24px 26px rgba(20, 28, 25, 0.24));
+}
+
+/* Subtle 3D Specular Light Sweep Overlay */
+.acw-3d-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--gx, 60%) var(--gy, 30%), rgba(255, 255, 255, 0.34), transparent 58%);
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: soft-light;
+}
+
+/* Top-Right 3D Controls Badge inside Pedestal */
+.acw-3d-hud {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.acw-3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e4d9c0;
+  color: #6d5120;
+  font-size: 10.5px;
+  font-weight: 650;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px -10px rgba(40, 32, 16, 0.2);
+  transition: all 0.2s;
+}
+.acw-3d-chip:hover,
+.acw-3d-chip[aria-pressed="true"] {
+  background: #162220;
+  border-color: #162220;
+  color: #f6e4bc;
+}
+
+/* Floating FDA / Drug Registration Pill (Foreground 3D Plane) */
+.acw-reg-pill {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e4d4b2;
+  box-shadow: 0 12px 26px -12px rgba(40, 32, 16, 0.24);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6e4e1a;
+  backdrop-filter: blur(8px);
+}
+.acw-reg-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0f766e;
+}
+
+/* Right Story Column inside Spotlight Stage */
+.acw-story {
+  padding: clamp(28px, 3.4vw, 46px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+}
+
+.acw-story-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.acw-story-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 650;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+}
+.acw-story-badge.is-teal {
+  background: #edf7f6;
+  color: #0b5d56;
+  border-color: #cbe4e1;
+}
+.acw-story-badge.is-blue {
+  background: #f1f7fc;
+  color: #1d5d8c;
+  border-color: #cfe1f2;
+}
+.acw-story-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.acw-story-count {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #7c6b4d;
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.acw-story-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #faf9f5;
+  border: 1px solid #e6e0d2;
+  color: #243330;
+  transition: all 0.22s var(--ease-out);
+}
+.acw-story-nav button:hover {
+  background: #162220;
+  border-color: #162220;
+  color: #f6e4bc;
+  transform: scale(1.06);
+}
+
+.acw-story-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #162220;
+  position: relative;
+  padding-bottom: 10px;
+}
+.acw-story-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+}
+.acw-story-sub {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: #566864;
+  line-height: 1.5;
+}
+
+/* 3-Step Hairline Proof Chain with Connecting Golden Spine */
+.acw-proofs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 16px;
+  border-top: 1px solid #eeeae0;
+  border-bottom: 1px solid #eeeae0;
+}
+.acw-proofs::before {
+  content: "";
+  position: absolute;
+  left: 13.5px;
+  top: 30px;
+  bottom: 30px;
+  width: 1.5px;
+  background: linear-gradient(180deg, #9dd0c9 0%, #d8ba7c 52%, #162220 100%);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.acw-proof {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 13px;
+  align-items: start;
+}
+.acw-proof-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f2faf8;
+  color: #0b5d56;
+  border: 1.5px solid #bfe0da;
+  box-shadow: 0 0 0 4px #ffffff;
+}
+.acw-proof.is-ip .acw-proof-num {
+  background: var(--gold-bg);
+  color: var(--gold);
+  border-color: #dec48e;
+  box-shadow: 0 0 0 4px #ffffff;
+}
+.acw-proof.is-prod .acw-proof-num {
+  background: #162220;
+  color: #f6e4bc;
+  border-color: #162220;
+  box-shadow: 0 0 0 4px #ffffff, 0 4px 10px -4px rgba(22, 34, 32, 0.4);
+}
+.acw-proof-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #748480;
+}
+.acw-proof-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #162220;
+  line-height: 1.42;
+}
+.acw-proof-desc {
+  font-size: 12.5px;
+  color: #5a6c68;
+  line-height: 1.55;
+  margin-top: 2px;
+}
+.acw-doi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #edf7f6;
+  border: 1px solid #cde5e2;
+  color: #0b5d56;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.acw-doi-pill:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+/* Nong Genome Curated Strip inside Spotlight */
+.acw-genome-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fcfaf3 0%, #f5faf8 100%);
+  border: 1px solid #e7decb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.acw-genome-note img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1.5px solid #e2cfa4;
+  padding: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px -4px rgba(154, 112, 44, 0.25);
+}
+.acw-genome-note p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #31433f;
+  flex: 1;
+}
+
+.acw-story-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.acw-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #162220 0%, #1c3a35 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 24px -14px rgba(16, 36, 32, 0.55);
+  transition: background 0.25s, transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+.acw-btn-primary:hover {
+  background: linear-gradient(135deg, #0b5d56 0%, #0f766e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -14px rgba(11, 93, 86, 0.55);
+}
+.acw-btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dac596;
+  color: #705019;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.24s var(--ease-out);
+}
+.acw-btn-gold-outline:hover {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -14px rgba(154, 112, 44, 0.4);
+}
+
+/* ---------- INTERACTIVE GALLERY SHELF (Cutout Thumbnails + IP Numbers) ---------- */
+.acw-shelf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 14px;
+}
+.acw-shelf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.acw-shelf-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #546562;
+  background: #ffffff;
+  border: 1px solid #e5e0d4;
+  transition: all 0.2s;
+}
+.acw-shelf-tab:hover {
+  border-color: #b88e44;
+  color: #162220;
+}
+.acw-shelf-tab[aria-pressed="true"] {
+  background: #162220;
+  border-color: #162220;
+  color: #ffffff;
+}
+
+.acw-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.acw-thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 14px 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #eae3d5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.36s var(--ease-out), border-color 0.25s, box-shadow 0.36s var(--ease-out);
+}
+.acw-thumb::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.28s, transform 0.32s var(--ease-out);
+}
+.acw-thumb:hover {
+  transform: translateY(-6px);
+  border-color: #d6bf8f;
+  box-shadow: 0 26px 48px -24px rgba(48, 38, 18, 0.22);
+}
+.acw-thumb.is-active {
+  background: linear-gradient(180deg, #fffefb 0%, #f9f3e5 100%);
+  border-color: #c29b50;
+  box-shadow:
+    0 0 0 1px rgba(184, 142, 68, 0.32),
+    0 24px 46px -24px rgba(48, 38, 18, 0.26);
+}
+.acw-thumb.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.acw-thumb-ip {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #8c6626;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-line);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.acw-thumb-visual {
+  position: relative;
+  width: 124px;
+  height: 132px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.4s var(--ease-out);
+}
+/* Miniature sunlit gallery arch backdrop inside each shelf card */
+.acw-thumb-visual::before {
+  content: "";
+  position: absolute;
+  inset: 8px 10px 4px;
+  border-radius: 56px 56px 14px 14px;
+  background: radial-gradient(circle at 50% 35%, #fffefb 0%, #f5efe2 100%);
+  border: 1px solid rgba(184, 142, 68, 0.16);
+  z-index: 0;
+}
+/* Ground contact shadow under each shelf cutout */
+.acw-thumb-visual::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 24, 16, 0.24) 0%, transparent 72%);
+  z-index: 0;
+}
+.acw-thumb:hover .acw-thumb-visual {
+  transform: translateY(-6px) scale(1.04);
+}
+.acw-thumb-visual img {
+  position: relative;
+  z-index: 1;
+  max-width: 92%;
+  max-height: 118px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(24, 30, 26, 0.2));
+}
+.acw-thumb-name {
+  font-size: 14px;
+  font-weight: 650;
+  color: #162220;
+  line-height: 1.3;
+}
+.acw-thumb-sub {
+  font-size: 11.5px;
+  color: #657672;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Gallery Footer Links */
+.acw-gal-foot {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ece7db;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.acw-gal-partner {
+  font-size: 12.5px;
+  color: #5b6c68;
+}
+.acw-gal-partner strong {
+  color: #162220;
+  font-weight: 600;
+}
+.acw-gal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- News & Updates ---------- */
+.news-section {
+  background: #f5f7f6;
+  border-top: 1px solid var(--line-soft);
+}
+.news-controls button {
+  transition: transform 0.22s var(--ease-out), background 0.22s, color 0.22s, border-color 0.22s;
+  box-shadow: var(--shadow-sm);
+}
+.news-controls button:hover { transform: translateY(-2px); }
+.news-card {
+  border-radius: 20px;
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.34s var(--ease-out), box-shadow 0.34s var(--ease-out), border-color 0.25s;
+}
+.news-card:hover { transform: translateY(-5px); border-color: var(--line-strong); box-shadow: var(--shadow-soft); }
+.news-read svg { transition: transform 0.25s var(--ease-out); }
+.news-card:hover .news-read svg { transform: translateX(5px); }
+
+/* ---------- Contact & Footer ---------- */
+.find-us { background: linear-gradient(145deg, #0d3d37 0%, #0f564e 100%); }
+.find-us::after {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  right: -240px;
+  top: -300px;
+  pointer-events: none;
+}
+.contact-email { transition: border-color 0.25s, color 0.25s; }
+.contact-email:hover { border-color: #ffffff; color: #e2f3f0; }
+.map-box { border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 24px 48px -22px rgba(0, 20, 18, 0.45); }
+.map-overlay {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 600;
+  gap: 10px;
+  box-shadow: 0 10px 24px -10px rgba(0, 26, 22, 0.3);
+  transition: transform 0.25s var(--ease-out), background 0.2s;
+}
+.map-overlay:hover { transform: translateY(-2px); background: var(--gold-bg); }
+.site-footer { background: #092c28; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.footer-inner button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  transition: background 0.22s, color 0.22s, border-color 0.22s;
+}
+.footer-inner button:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.48); color: #ffffff; }
+.site-footer .seo-brand-note { color: rgba(208, 232, 228, 0.68); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* ---------- Responsive (Tablet & Mobile) ---------- */
+@media (max-width: 1040px) {
+  .acw-stage {
+    grid-template-columns: 1fr;
+  }
+  .acw-pedestal {
+    min-height: 410px;
+    border-right: 0;
+    border-bottom: 1px solid #eee9dc;
+  }
+  .acw-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .language-choice { min-width: 148px; padding: 13px 18px; }
+  .home-pillars { margin-top: 26px; padding: 15px; gap: 10px; }
+  .home-pillar-sep { display: none; }
+  .home-team-pill { width: 100%; justify-content: space-between; }
+  .acw-gal-stats { width: 100%; justify-content: space-between; padding: 14px 16px; gap: 12px; }
+  .acw-pedestal { min-height: 380px; padding: 20px 14px 58px; }
+  .acw-stage-composition { height: 320px; }
+  .acw-plinth { width: 184px; height: 46px; right: 2px; bottom: 14px; }
+  .acw-product-aura { width: 180px; height: 210px; right: 4px; top: 34px; }
+  .acw-floor-shadow { bottom: 48px; width: 140px; }
+  .acw-cert { width: 196px; padding: 14px 13px; top: 10px; left: 0; }
+  .acw-cert-no { font-size: 24px; }
+  .acw-cert-no.is-long { font-size: 17px; }
+  .acw-product-float { width: 184px; height: 262px; right: 0; bottom: 28px; }
+  .acw-reg-pill { left: 14px; bottom: 14px; font-size: 10px; }
+  .acw-story { padding: 22px 18px; }
+  .acw-story-actions > * { width: 100%; }
+  .acw-gal-links { width: 100%; }
+  .acw-gal-links > * { width: 100%; }
+  .bento-card { border-radius: 18px; }
+  .bento-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .bento-icon svg { width: 22px; height: 22px; }
+  .bento-arrow { width: 26px; height: 26px; }
+  .map-box { border-radius: 16px; }
+}

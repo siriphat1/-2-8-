@@ -1,0 +1,606 @@
+/* ==========================================================================
+   The AC Lab — Unified Editorial Botanical Luxury Redesign (All Subwebs)
+   Harmonizes About, Publications, Lab Blog, Awards, Funding, Patents,
+   Contact, and Researcher Profiles with Deep Emerald, Ivory & Champagne Gold.
+   ========================================================================== */
+
+:root {
+  --ac-teal-50: #e0f2f1;
+  --ac-teal-100: #b2dfdb;
+  --ac-teal-200: #80cbc4;
+  --ac-teal-600: #00897b;
+  --ac-teal-700: #00796b;
+  --ac-teal-800: #005b50;
+  --ac-teal-900: #043b34;
+  --ac-teal-950: #022621;
+  --ac-gold: #b08843;
+  --ac-gold-bright: #d9b673;
+  --ac-gold-soft: #faf3e4;
+  --ac-gold-line: #e4d2ad;
+  --ac-ink: #123c38;
+  --ac-line: #d8e7e2;
+  --ac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ac-shadow-card: 0 14px 36px -24px rgba(4, 52, 46, 0.22);
+  --ac-shadow-hover: 0 26px 56px -24px rgba(4, 52, 46, 0.3);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Scroll Progress Hairline Bar ---------- */
+.acw-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 2147480000;
+  background: linear-gradient(90deg, #00897b 0%, #26a69a 55%, #d9b673 100%);
+  box-shadow: 0 0 12px rgba(217, 182, 115, 0.55);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* ---------- Architectural Frosted Glass Sticky Header ---------- */
+header.site-header,
+body > header {
+  background: rgba(251, 253, 252, 0.88) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border-bottom: 1px solid rgba(196, 222, 215, 0.82);
+  box-shadow: 0 10px 30px -22px rgba(4, 48, 42, 0.22);
+}
+
+.aclab-logo {
+  box-shadow: 0 0 0 1px rgba(0, 121, 107, 0.14), 0 6px 14px -8px rgba(4, 59, 52, 0.26);
+  transition: transform 0.32s var(--ac-ease), box-shadow 0.32s var(--ac-ease);
+}
+
+a:hover .aclab-logo {
+  transform: scale(1.05) rotate(-1.5deg);
+  box-shadow: 0 0 0 2px rgba(176, 136, 67, 0.38), 0 10px 20px -10px rgba(4, 59, 52, 0.32);
+}
+
+.nav-link::after,
+.reward-toggle::after {
+  height: 2px !important;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ac-teal-600), var(--ac-gold-bright)) !important;
+}
+
+/* Sleek pill language switcher */
+.locale-switch,
+.language-switch,
+.lang-switch {
+  background: rgba(224, 242, 241, 0.68);
+  border: 1px solid rgba(178, 223, 219, 0.78);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.locale-switch span,
+.language-switch span,
+.lang-switch span {
+  display: none;
+}
+
+.locale-switch button,
+.language-switch button,
+.lang-switch button {
+  min-height: 28px;
+  min-width: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.locale-switch button[aria-pressed="true"],
+.language-switch button[aria-pressed="true"],
+.lang-switch button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--ac-teal-900);
+  box-shadow: 0 3px 10px rgba(0, 79, 69, 0.14);
+}
+
+.reward-menu {
+  border-radius: 18px;
+  padding: 8px;
+  border: 1px solid rgba(196, 222, 215, 0.9);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 26px 56px -18px rgba(4, 59, 52, 0.24);
+  backdrop-filter: blur(20px);
+}
+
+.reward-menu a,
+.reward-menu .reward-item {
+  border-radius: 11px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.reward-menu a:hover,
+.reward-menu .reward-item:hover {
+  background: linear-gradient(135deg, #e7f5f3 0%, #f5fbf9 100%);
+  color: var(--ac-teal-800);
+  transform: translateX(3px);
+}
+
+/* ---------- Cinematic Subweb Hero Banners ---------- */
+.hero,
+.about-hero {
+  background: var(--ac-teal-950);
+}
+
+.hero::after,
+.hero-photo::after {
+  background:
+    radial-gradient(ellipse 72% 65% at 14% 52%, rgba(2, 42, 37, 0.72), transparent 68%),
+    radial-gradient(circle at 86% 18%, rgba(217, 182, 115, 0.15), transparent 44%),
+    linear-gradient(100deg, rgba(2, 36, 31, 0.88) 0%, rgba(0, 68, 59, 0.42) 60%, rgba(2, 36, 31, 0.28) 100%),
+    linear-gradient(0deg, rgba(2, 30, 26, 0.82) 0%, transparent 50%) !important;
+}
+
+.hero-content .eyebrow,
+.about-hero .hero-copy > .eyebrow {
+  display: inline-flex;
+  padding: 7px 16px 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(217, 182, 115, 0.34);
+  color: #f3e4c2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-content .eyebrow::before,
+.about-hero .hero-copy > .eyebrow::before {
+  width: 16px;
+  background: var(--ac-gold-bright);
+}
+
+.hero-title {
+  text-shadow: 0 14px 44px rgba(0, 20, 17, 0.34);
+}
+
+.hero-title span:last-child,
+.about-hero .hero-title em {
+  background: linear-gradient(125deg, #c2ebe6 0%, #e4f6f4 54%, #f1dab0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-jump,
+.about-hero .hero-copy .text-link {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ac-ease), box-shadow 0.25s;
+}
+
+.hero-jump:hover,
+.about-hero .hero-copy .text-link:hover {
+  background: #ffffff;
+  border-color: #ffffff !important;
+  color: var(--ac-teal-900);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgba(0, 20, 17, 0.5);
+}
+
+.view-image-link {
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.22s, color 0.22s, transform 0.22s;
+}
+
+.view-image-link:hover {
+  background: #ffffff;
+  color: var(--ac-teal-900);
+  transform: translateY(-2px);
+}
+
+/* ---------- Content Surfaces, Filter Bars & Controls ---------- */
+.catalog-section,
+.awards-catalog,
+.funding-catalog,
+.blog-listing {
+  background:
+    radial-gradient(ellipse 68% 36% at 88% 0%, rgba(210, 239, 234, 0.72), transparent 68%),
+    linear-gradient(180deg, #ebf6f3 0%, #f7fbfa 100%);
+}
+
+.filter-bar,
+.ip-toolbar {
+  border-radius: 20px !important;
+  border: 1px solid rgba(190, 218, 210, 0.92) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 14px 36px -24px rgba(4, 52, 46, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.filter-field input,
+.filter-field select,
+.ip-search input,
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+  border-radius: 12px !important;
+  border-color: #d2e4de !important;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.filter-field input:focus,
+.filter-field select:focus,
+.ip-search input:focus,
+#contact-form input:focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: var(--ac-teal-600) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3.5px rgba(0, 137, 123, 0.14);
+}
+
+.quiet-button,
+.primary-button {
+  border-radius: 999px !important;
+  padding-inline: 18px !important;
+  transition: transform 0.24s var(--ac-ease), background 0.22s, color 0.22s, border-color 0.22s, box-shadow 0.24s;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #006c60 0%, #008274 100%) !important;
+  border-color: #006c60 !important;
+  box-shadow: 0 10px 24px -12px rgba(0, 108, 96, 0.52);
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #03453d 0%, #00695c 100%) !important;
+  box-shadow: 0 16px 30px -12px rgba(3, 69, 61, 0.56);
+}
+
+.quiet-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--ac-teal-200) !important;
+  background: #eef8f6 !important;
+}
+
+.ip-types button {
+  border-radius: 999px !important;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.ip-types button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #04463d 0%, #00796b 100%) !important;
+  box-shadow: 0 8px 20px -10px rgba(4, 70, 61, 0.55);
+}
+
+/* ---------- Patents & Petty Patents Luxury Polish ---------- */
+.ip-stat {
+  border-radius: 20px !important;
+  border: 1px solid rgba(190, 218, 210, 0.9);
+  background: #ffffff !important;
+  box-shadow: var(--ac-shadow-card);
+  transition: transform 0.3s var(--ac-ease), box-shadow 0.3s;
+}
+
+.ip-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ac-shadow-hover);
+}
+
+.ip-stat:first-child {
+  background: linear-gradient(145deg, #03352f 0%, #006c60 100%) !important;
+  border-color: #064d44 !important;
+  color: #ffffff;
+  box-shadow: 0 18px 40px -22px rgba(2, 42, 37, 0.58);
+}
+
+.ip-stat:first-child strong {
+  color: #f4e1b7;
+}
+
+.ip-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px !important;
+  border: 1px solid rgba(196, 222, 215, 0.92) !important;
+  background: #ffffff !important;
+  box-shadow: var(--ac-shadow-card);
+  transition: transform 0.36s var(--ac-ease), box-shadow 0.36s var(--ac-ease), border-color 0.25s;
+}
+
+.ip-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #00796b 0%, #d9b673 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ip-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 137, 123, 0.45) !important;
+  box-shadow: var(--ac-shadow-hover);
+}
+
+.ip-card:hover::before {
+  opacity: 1;
+}
+
+.ip-card .chip[data-status="granted"] {
+  background: linear-gradient(135deg, #faf3e4 0%, #f1e3c4 100%);
+  color: #6b4e1e;
+  border: 1px solid #e1cb9d;
+}
+
+/* Research-to-Product Bridge Card (Clean White-Pearl Editorial Style) */
+.acw-ip-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 22px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  color: #17211f;
+  background: #fafcfb;
+  border: 1px solid #d6e4df;
+  box-shadow: 0 10px 28px -22px rgba(13, 44, 40, 0.16);
+}
+
+.acw-ip-bridge-copy {
+  max-width: 62ch;
+}
+
+.acw-ip-bridge-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a702c;
+  margin-bottom: 5px;
+}
+
+.acw-ip-bridge h3 {
+  margin: 0 0 5px;
+  font-size: clamp(18px, 1.9vw, 22px);
+  font-weight: 600;
+  color: #17211f;
+  line-height: 1.35;
+}
+
+.acw-ip-bridge p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #5b6e6a;
+}
+
+.acw-ip-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.acw-ip-bridge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: transform 0.22s var(--ac-ease), background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.acw-ip-bridge-btn.is-gold {
+  background: #17211f;
+  color: #ffffff;
+}
+
+.acw-ip-bridge-btn.is-gold:hover {
+  background: #0f766e;
+  transform: translateY(-1px);
+}
+
+.acw-ip-bridge-btn.is-ghost {
+  background: #ffffff;
+  border: 1px solid #cedbd7;
+  color: #17211f;
+}
+
+.acw-ip-bridge-btn.is-ghost:hover {
+  border-color: #0f766e;
+  color: #0f766e;
+  transform: translateY(-1px);
+}
+
+/* ---------- Publications, Awards, Funding, Blog, About, Contact Cards ---------- */
+.scope-tile {
+  border-radius: 26px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 42px -24px rgba(2, 42, 37, 0.45);
+  transition: transform 0.38s var(--ac-ease), box-shadow 0.38s var(--ac-ease);
+}
+
+.scope-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 58px -24px rgba(2, 42, 37, 0.56);
+}
+
+.scope-tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5.5px var(--ac-gold-bright), 0 24px 48px -20px rgba(2, 42, 37, 0.45) !important;
+}
+
+.paper-card,
+.award-card,
+.funding-card,
+.post-card,
+.contact-panel,
+.research-card,
+.contact-card,
+.award-period {
+  border-radius: 22px !important;
+  border-color: rgba(196, 222, 215, 0.92) !important;
+  box-shadow: var(--ac-shadow-card);
+  transition: transform 0.34s var(--ac-ease), box-shadow 0.34s var(--ac-ease), border-color 0.25s;
+}
+
+.paper-card:hover,
+.award-card:hover,
+.funding-card:hover,
+.post-card:hover,
+.contact-panel:hover,
+.research-card:hover,
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 137, 123, 0.44) !important;
+  box-shadow: var(--ac-shadow-hover);
+}
+
+.paper-card.is-featured {
+  border-color: rgba(176, 136, 67, 0.36) !important;
+  background: linear-gradient(155deg, #ffffff 74%, #f7fbf9 100%) !important;
+}
+
+.award-metric {
+  border-radius: 20px !important;
+  box-shadow: var(--ac-shadow-card);
+}
+
+.award-metric:first-child {
+  background: linear-gradient(145deg, #03352f 0%, #006c60 100%) !important;
+  border-color: #064d44 !important;
+}
+
+.award-metric:first-child strong {
+  color: #f4e1b7;
+}
+
+.award-card.is-featured {
+  background: linear-gradient(145deg, #03312b 0%, #064d43 100%) !important;
+  border-color: rgba(217, 182, 115, 0.38) !important;
+  box-shadow: 0 28px 60px -26px rgba(2, 34, 30, 0.56);
+}
+
+.award-card.is-featured .award-year {
+  color: #f4e1b7;
+}
+
+.funding-card.is-featured .funding-year {
+  background: linear-gradient(150deg, #03352f 0%, #006c60 100%) !important;
+}
+
+.funding-card.is-featured .funding-year strong {
+  color: #f4e1b7;
+}
+
+.contact-email-panel {
+  background: linear-gradient(145deg, #03352f 0%, #006d60 100%) !important;
+  border-color: rgba(217, 182, 115, 0.34) !important;
+}
+
+/* About page gallery & method network polish */
+.identity-band {
+  background: linear-gradient(135deg, #eff7f4 0%, #f8f5ed 100%) !important;
+  border-bottom: 1px solid var(--ac-line);
+}
+
+.principal-picture {
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 16px 34px -16px rgba(4, 59, 52, 0.34);
+}
+
+.topic-media,
+.stage-photo {
+  border-radius: 22px;
+  box-shadow: 0 18px 40px -24px rgba(4, 59, 52, 0.28);
+}
+
+.photo-number {
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px -8px rgba(4, 59, 52, 0.3);
+}
+
+.method-panel {
+  border-radius: 24px;
+  border: 1px solid var(--ac-line);
+  box-shadow: var(--ac-shadow-card);
+}
+
+.network-node {
+  border-radius: 16px !important;
+  transition: transform 0.25s var(--ac-ease), border-color 0.22s, box-shadow 0.25s;
+}
+
+.network-node:hover,
+.network-node[aria-pressed="true"] {
+  box-shadow: 0 14px 30px -16px rgba(4, 59, 52, 0.32);
+}
+
+/* Researcher profile pages (/th/people/*, /en/people/*) */
+.profile-hero .portrait {
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 6px rgba(176, 136, 67, 0.38),
+    0 24px 52px -20px rgba(4, 59, 52, 0.32);
+}
+
+.interests li {
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.interests li:hover {
+  background: var(--ac-teal-50);
+  border-color: var(--ac-teal-600);
+  transform: translateY(-1px);
+}
+
+.button-link {
+  background: linear-gradient(135deg, #006c60 0%, #008274 100%);
+  box-shadow: 0 12px 24px -12px rgba(0, 108, 96, 0.5);
+  transition: transform 0.24s var(--ac-ease), background 0.22s, box-shadow 0.24s;
+}
+
+.button-link:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #03453d 0%, #00695c 100%);
+  box-shadow: 0 16px 32px -12px rgba(3, 69, 61, 0.55);
+}
+
+/* ---------- Bottom Strips, Closing & Footers ---------- */
+.bottom-strip {
+  background: linear-gradient(135deg, #dff2ee 0%, #eef7f5 58%, #f6efe0 100%) !important;
+  border-top: 1px solid rgba(178, 223, 219, 0.65);
+}
+
+.closing {
+  background:
+    radial-gradient(circle at 86% 20%, rgba(217, 182, 115, 0.14), transparent 46%),
+    linear-gradient(140deg, #03352f 0%, #00665a 58%, #0a7d70 100%) !important;
+}
+
+.site-footer {
+  background: #022a25 !important;
+  border-top: 1px solid rgba(217, 182, 115, 0.2);
+}

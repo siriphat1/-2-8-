@@ -1,0 +1,1055 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00796b">
+  <meta name="description" content="Choose Thai or English to explore The AC Lab at Khon Kaen University.">
+  <title>Welcome to The AC Lab | Khon Kaen University</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,450&amp;display=swap" rel="stylesheet">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/fonts/aclab-fonts.css">
+  <style>
+/* Shared colour tokens for the main site and future subwebs. */
+    :root {
+      --teal-50:#e0f2f1; --teal-100:#b2dfdb; --teal-200:#80cbc4;
+      --teal-300:#4db6ac; --teal-400:#26a69a; --teal-500:#009688;
+      --teal-600:#00897b; --teal-700:#00796b;
+      --ink:#123c38; --muted:#5c7470; --white:#fff; --paper:#fcfdfb;
+      --line:#dce9e5; --display:"Fraunces",Georgia,serif;
+      --sans:"DM Sans","Anuphan",system-ui,sans-serif;
+      --header-h:94px; --gutter:clamp(24px,4.8vw,88px);
+      --ease:cubic-bezier(.22,.61,.36,1);
+    }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:var(--header-h); }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.65 var(--sans); -webkit-font-smoothing:antialiased; }
+    body.menu-open { overflow:hidden; }
+    [hidden] { display:none!important; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    button { border:0; background:none; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; max-width:100%; }
+    h1,h2,h3,p { margin:0; }
+    svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+    ::selection { background:var(--teal-200); color:var(--ink); }
+    :focus-visible { outline:3px solid var(--teal-400); outline-offset:6px; }
+    .wrap { width:100%; max-width:1600px; padding-inline:var(--gutter); margin-inline:auto; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .eyebrow { display:flex; align-items:center; gap:12px; font-size:10px; font-weight:650; letter-spacing:.19em; text-transform:uppercase; }
+    .eyebrow::before { content:""; height:1px; width:28px; background:currentColor; }
+    .display { font-family:var(--display); font-weight:300; line-height:1.05; letter-spacing:-.045em; }
+    .display:lang(th) { font-family:"Anuphan",sans-serif; font-weight:400; line-height:1.3; letter-spacing:-.035em; }
+    .text-link { display:inline-flex; gap:18px; align-items:center; font-size:13px; font-weight:550; padding-block:12px; }
+    .text-link svg { transition:transform .25s var(--ease); }
+    .text-link:hover svg { transform:translateX(5px); }
+    .skip-link { position:fixed; left:20px; top:14px; z-index:200; padding:10px 18px; background:white; transform:translateY(-160%); }
+    .skip-link:focus { transform:translateY(0); }
+
+    /* Full-screen welcome. Images use cover; change position per slide in the config. */
+    .welcome { position:relative; min-height:100svh; background:var(--teal-700); color:white; isolation:isolate; overflow:hidden; }
+    .welcome-media,.welcome-shade { position:absolute; inset:0; z-index:-1; }
+    .welcome-media { overflow:hidden; }
+    .welcome-media img { position:absolute; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease,transform 7s linear; transform:scale(1.055); }
+    .welcome-media img.is-active { opacity:1; transform:scale(1); }
+    .welcome-shade { background:linear-gradient(110deg,rgba(3,46,41,.69),rgba(0,81,72,.29) 58%,rgba(0,45,39,.32)),linear-gradient(0deg,rgba(0,39,34,.65),transparent 35%); }
+    .welcome-top { position:absolute; top:0; left:0; width:100%; padding-block:34px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .wordmark { display:flex; flex-direction:column; gap:5px; }
+    .wordmark strong { font-size:25px; font-weight:600; line-height:1.1; letter-spacing:-.065em; }
+    .wordmark small { font-size:10px; font-weight:400; letter-spacing:.035em; line-height:1.4; }
+    .welcome-top .wordmark small { color:rgba(255,255,255,.78); }
+    .welcome-location { font-size:10px; letter-spacing:.19em; opacity:.8; text-transform:uppercase; }
+    .welcome-copy { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-top:140px; padding-bottom:155px; }
+    .welcome-copy .eyebrow { color:var(--teal-100); margin-bottom:30px; }
+    .welcome-title { font-size:clamp(76px,9.5vw,154px); line-height:.96; }
+    .welcome-title em { font-weight:300; }
+    .welcome-sub { margin-top:28px; color:rgba(255,255,255,.84); font-size:14px; font-family:"Anuphan",var(--sans); }
+    .language-choices { display:flex; gap:12px; margin-top:36px; }
+    .language-choice { display:flex; gap:38px; align-items:center; justify-content:space-between; min-width:167px; padding:15px 22px; border:1px solid rgba(255,255,255,.58); font-size:14px; transition:background .25s,color .25s; }
+    .language-choice:first-child { background:var(--teal-50); border-color:var(--teal-50); color:var(--teal-700); }
+    .language-choice:hover { background:white; border-color:white; color:var(--teal-700); }
+    .welcome-bottom { position:absolute; bottom:33px; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; }
+    .welcome-note { font-size:10px; letter-spacing:.17em; text-transform:uppercase; color:rgba(255,255,255,.74); }
+    .welcome-bottom .carousel-controls { gap:16px; }
+    .slide-number { font-size:11px; letter-spacing:.08em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .slide-number .total { opacity:.5; }
+
+    /* Main header: only the name, university, navigation and language. */
+    .site-header { position:sticky; top:0; z-index:40; background:rgba(252,253,251,.97); border-bottom:1px solid var(--line); }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; gap:26px; min-height:var(--header-h); }
+    .site-header .wordmark { flex:none; }
+    .site-header .wordmark small { color:var(--muted); }
+    .desktop-nav { display:flex; align-items:center; gap:clamp(13px,1.45vw,25px); margin-left:auto; }
+    .nav-link,.reward-toggle { position:relative; display:inline-flex; align-items:center; gap:5px; padding:12px 0; font-size:12px; font-weight:500; white-space:nowrap; }
+    .nav-link::after,.reward-toggle::after { position:absolute; content:""; left:0; right:0; bottom:7px; height:1px; background:var(--teal-600); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+    .nav-link:hover::after,.reward-toggle:hover::after,.reward-toggle[aria-expanded="true"]::after { transform:scaleX(1); }
+    .reward-nav { position:relative; }
+    .reward-toggle svg { width:12px; height:12px; transition:transform .2s; }
+    .reward-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
+    .reward-menu { position:absolute; top:calc(100% + 10px); right:-24px; width:244px; padding:13px; background:var(--white); border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,70,61,.12); }
+    .reward-menu::before { content:""; position:absolute; top:-13px; right:0; height:13px; width:100%; }
+    .reward-menu a { display:block; font-size:12px; padding:12px; }
+    .reward-menu a:hover { background:var(--teal-50); color:var(--teal-700); }
+    .header-actions { display:flex; align-items:center; gap:14px; padding-left:22px; border-left:1px solid var(--line); }
+    .locale-switch { display:flex; align-items:center; gap:9px; font-size:10px; }
+    .locale-switch span { width:1px; height:11px; background:var(--line); }
+    .locale-switch button { padding:9px 0; font-size:11px; opacity:.5; font-weight:500; }
+    .locale-switch button[aria-pressed="true"] { opacity:1; color:var(--teal-700); font-weight:700; }
+    .menu-toggle { display:none; padding:8px; }
+    .menu-toggle svg { width:24px; height:24px; }
+
+    /* Full-screen main carousel. */
+    .hero { position:relative; min-height:100svh; background:var(--teal-700); color:white; isolation:isolate; overflow:hidden; }
+    .hero-slides { position:absolute; inset:0; }
+    .hero-slide { position:absolute; inset:0; visibility:hidden; opacity:0; transition:opacity 1s ease,visibility 1s; }
+    .hero-slide.is-active { visibility:visible; opacity:1; }
+    .hero-image { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; }
+    .hero-slide::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,43,37,.76),rgba(0,67,56,.23) 74%),linear-gradient(0deg,rgba(0,42,36,.7),transparent 55%); }
+    .hero-content { position:relative; z-index:1; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-top:70px; padding-bottom:160px; }
+    .hero-content .eyebrow { color:var(--teal-100); margin-bottom:32px; }
+    .hero-title { max-width:980px; font-size:clamp(68px,7.3vw,118px); text-wrap:balance; }
+    .hero-title span { display:block; }
+    .hero-title span:last-child { color:var(--teal-100); }
+    .hero-title:lang(th) { max-width:960px; font-size:clamp(42px,5.2vw,80px); }
+    .hero-desc { margin-top:28px; max-width:420px; font-size:14px; font-weight:400; color:rgba(255,255,255,.82); }
+    .hero-content .text-link { margin-top:22px; border-bottom:1px solid rgba(255,255,255,.45); }
+    .hero-bottom { position:absolute; z-index:3; left:0; bottom:35px; width:100%; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+    .hero-context { max-width:220px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+    .carousel-controls { display:flex; align-items:center; gap:24px; }
+    .carousel-arrows { display:flex; gap:8px; }
+    .circle-button { display:grid; place-items:center; width:40px; height:40px; padding:0; border:1px solid rgba(255,255,255,.48); border-radius:50%; transition:background .25s,color .25s; }
+    .circle-button:hover { background:var(--teal-50); border-color:var(--teal-50); color:var(--teal-700); }
+    .circle-button svg { width:17px; height:17px; }
+    .pause-button { width:30px; height:40px; display:grid; place-items:center; padding:0; }
+    .pause-button svg { width:15px; height:15px; }
+    .carousel-dots { display:flex; gap:5px; }
+    .carousel-dot { width:24px; height:28px; position:relative; padding:0; }
+    .carousel-dot::after { content:""; position:absolute; height:2px; width:100%; top:13px; left:0; background:rgba(255,255,255,.35); transition:background .2s; }
+    .carousel-dot[aria-pressed="true"]::after { background:var(--teal-100); }
+    .scroll-indicator { position:absolute; left:50%; bottom:34px; z-index:4; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:12px; padding:4px 10px; }
+    .scroll-indicator span { font-size:9px; text-transform:uppercase; letter-spacing:.16em; white-space:nowrap; }
+    .scroll-stem { position:relative; width:1px; height:40px; background:rgba(255,255,255,.26); overflow:hidden; }
+    .scroll-stem::after { content:""; position:absolute; top:-18px; left:0; width:1px; height:18px; background:var(--teal-100); animation:scroll-cue 2s ease-in-out infinite; }
+    @keyframes scroll-cue { 0% { transform:translateY(0); } 80%,100% { transform:translateY(58px); } }
+
+    /* One quiet introduction, followed by an editorial news layout. */
+    .introduction { padding-block:clamp(70px,8vw,130px); background:var(--paper); }
+    .intro-grid { display:grid; grid-template-columns:1.18fr 1fr; align-items:center; gap:clamp(40px,9vw,150px); }
+    .introduction .eyebrow { color:var(--teal-700); margin-bottom:24px; }
+    .intro-title { font-size:clamp(42px,4.4vw,70px); max-width:620px; }
+    .intro-title em { color:var(--teal-600); font-weight:300; }
+    .intro-prose { max-width:480px; color:var(--muted); font-size:15px; }
+    .intro-prose .text-link { color:var(--teal-700); margin-top:13px; }
+    .research-line { display:flex; align-items:center; gap:24px; padding-top:38px; margin-top:54px; border-top:1px solid var(--line); }
+    .research-line .research-label { margin-right:auto; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+    .research-field { display:flex; align-items:center; gap:12px; font-size:12px; }
+    .research-field i { font-style:normal; color:var(--teal-600); font-size:9px; }
+    .research-divider { width:28px; height:1px; background:var(--teal-200); }
+
+    .news-section { padding-block:clamp(70px,7vw,112px); background:var(--teal-50); }
+    .section-top { display:flex; justify-content:space-between; gap:30px; align-items:flex-end; margin-bottom:40px; }
+    .section-top .eyebrow { color:var(--teal-700); margin-bottom:16px; }
+    .section-title { font-size:clamp(44px,4.4vw,70px); }
+    .section-top>.text-link { color:var(--teal-700); margin-bottom:3px; }
+    .news-lede { max-width:58ch; margin-top:13px; color:var(--muted); }
+    .news-actions,.news-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .news-actions { flex-shrink:0; gap:18px; color:var(--teal-700); }
+    .news-controls button { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--teal-200); border-radius:50%; background:white; }
+    .news-controls button:hover,.news-controls button[aria-pressed="true"] { color:white; background:var(--teal-700); border-color:var(--teal-700); }
+    .news-controls svg { width:17px; height:17px; }
+    .news-grid { --news-gap:18px; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 2 * var(--news-gap)) / 3); gap:var(--news-gap); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:none; padding-block:5px 12px; }
+    .news-grid::-webkit-scrollbar { display:none; }
+    .news-card { min-width:0; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:white; scroll-snap-align:start; }
+    .news-card>a { display:flex; flex-direction:column; height:100%; }
+    .news-card>a:focus-visible { outline-offset:-4px; }
+    .news-image-wrap { display:block; overflow:hidden; aspect-ratio:1.85; background:var(--teal-100); }
+    .news-image { width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); }
+    .news-card:hover .news-image { transform:scale(1.04); }
+    .news-body { display:flex; flex:1; flex-direction:column; gap:10px; padding:clamp(18px,2vw,28px); }
+    .news-meta { display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:11px; color:var(--teal-700); font-weight:650; }
+    .news-kind,.sample-label { padding:3px 8px; border-radius:20px; background:var(--teal-50); }
+    .news-meta .sample-label { color:var(--muted); background:var(--paper); border:1px solid var(--line); }
+    .news-card h3 { font:400 clamp(22px,2vw,31px)/1.23 var(--display); letter-spacing:-.025em; }
+    .news-card h3:lang(th) { font:500 clamp(19px,1.7vw,25px)/1.55 var(--thai-display); letter-spacing:-.01em; }
+    .news-summary { color:var(--muted); font-size:13px; line-height:1.7; }
+    .news-read { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:13px; color:var(--teal-700); font-size:12px; font-weight:650; }
+    .news-read svg { width:18px; height:18px; }
+    @media(max-width:1040px) { .news-grid { grid-auto-columns:calc((100% - var(--news-gap)) / 2); } }
+    @media(max-width:630px) { .news-grid { --news-gap:12px; grid-auto-columns:min(86%, 375px); } }
+
+    /* The original contact information is kept in a calmer, open layout. */
+    .find-us { padding-block:clamp(72px,8vw,128px); color:white; background:var(--teal-700); position:relative; overflow:hidden; }
+    .find-us::before { content:""; position:absolute; width:480px; height:480px; border:1px solid rgba(128,203,196,.13); border-radius:50%; left:-200px; bottom:-300px; pointer-events:none; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(50px,7vw,120px); align-items:start; }
+    .find-us .eyebrow { color:var(--teal-100); margin-bottom:26px; }
+    .contact-title { font-family:var(--display); font-weight:300; font-size:clamp(70px,7.5vw,114px); line-height:.98; letter-spacing:-.05em; }
+    .contact-title span { display:block; }
+    .contact-title em { color:var(--teal-100); font-weight:300; }
+    .contact-invitation { margin-top:28px; max-width:300px; color:rgba(255,255,255,.76); font-size:13px; }
+    .contact-email { display:inline-flex; justify-content:space-between; align-items:center; gap:36px; padding-bottom:13px; margin-top:36px; border-bottom:1px solid rgba(255,255,255,.4); font-size:clamp(18px,2vw,25px); font-weight:400; }
+    .contact-email:hover svg { transform:translate(3px,-3px); }
+    .contact-email svg { transform:rotate(-40deg); transition:transform .2s; }
+    .location-top { display:flex; align-items:center; gap:10px; margin:4px 0 16px; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--teal-100); }
+    .location-top svg { width:16px; height:16px; }
+    .contact-address { font-style:normal; font-size:14px; line-height:1.9; color:rgba(255,255,255,.85); }
+    .contact-address b { color:white; font-weight:500; }
+    .map-box { position:relative; margin-top:28px; height:242px; background:var(--teal-50); overflow:hidden; }
+    .map-box iframe { width:100%; height:100%; border:0; }
+    .map-overlay { position:absolute; left:15px; bottom:15px; display:inline-flex; align-items:center; gap:18px; padding:10px 14px; background:white; color:var(--teal-700); font-size:11px; box-shadow:0 2px 15px rgba(0,0,0,.07); }
+    .map-overlay svg { width:15px; height:15px; }
+    .site-footer { background:var(--teal-700); border-top:1px solid rgba(178,223,219,.24); color:var(--teal-100); }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-block:25px; font-size:10px; }
+    .footer-inner strong { color:white; font-size:14px; font-weight:500; letter-spacing:-.035em; }
+    .footer-inner button { font-size:10px; padding:5px 0; display:flex; align-items:center; gap:10px; }
+    .footer-inner button svg { width:14px; height:14px; }
+
+    dialog { color:var(--ink); background:var(--paper); border:0; padding:0; }
+    dialog::backdrop { background:rgba(4,39,34,.5); backdrop-filter:blur(4px); }
+    .pending-dialog { width:min(530px,calc(100% - 40px)); padding:46px; }
+    .dialog-close { position:absolute; top:18px; right:18px; display:grid; place-items:center; padding:7px; }
+    .pending-dialog .eyebrow { color:var(--teal-700); margin-bottom:24px; }
+    .pending-dialog h2 { font-size:43px; margin-bottom:18px; }
+    .pending-dialog p { font-size:14px; color:var(--muted); }
+    .pending-dialog .text-link { margin-top:20px; color:var(--teal-700); }
+    .mobile-dialog { margin:0 0 0 auto; width:min(390px,100%); height:100dvh; max-height:100dvh; padding:30px; }
+    .mobile-dialog .wordmark { margin-bottom:33px; }
+    .mobile-links { display:flex; flex-direction:column; }
+    .mobile-links>.nav-link { border-bottom:1px solid var(--line); padding:13px 0; font-size:16px; }
+    .mobile-reward { border-bottom:1px solid var(--line); }
+    .mobile-reward summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; list-style:none; padding:13px 0; font-size:16px; }
+    .mobile-reward summary::-webkit-details-marker { display:none; }
+    .mobile-reward svg { width:15px; height:15px; }
+    .mobile-reward .reward-items { padding-bottom:12px; }
+    .mobile-reward .reward-items a { display:block; padding:10px 10px 10px 16px; font-size:13px; color:var(--muted); }
+    .mobile-dialog .locale-switch { margin-top:24px; gap:14px; }
+    .mobile-dialog .locale-switch button { font-size:13px; }
+    .reveal { opacity:1; transform:none; }
+    .motion-enabled .reveal.waiting { opacity:0; transform:translateY(20px); }
+    .motion-enabled .reveal { transition:opacity .8s var(--ease),transform .8s var(--ease); }
+    .noscript { position:fixed; z-index:250; inset:auto 20px 20px; background:white; color:var(--ink); padding:20px; }
+
+    @media(min-width:1700px) { .hero-title { font-size:126px; } }
+    @media(max-width:1190px) {
+      :root { --gutter:34px; --header-h:86px; }
+      .desktop-nav { gap:15px; }
+      .nav-link,.reward-toggle { font-size:11px; }
+      .header-inner { gap:18px; }
+      .header-actions { padding-left:16px; }
+      .news-small { grid-template-columns:1fr 120px; gap:20px; }
+      .research-line { gap:18px; }
+      .research-field { font-size:11px; }
+    }
+    @media(max-width:1040px) {
+      .desktop-nav { display:none; }
+      .header-actions { border:0; padding-left:0; }
+      .menu-toggle { display:grid; place-items:center; }
+      .intro-grid { gap:50px; }
+      .news-small { grid-template-columns:1fr 100px; gap:16px; }
+      .news-small h3 { font-size:24px; }
+      .research-line { flex-wrap:wrap; }
+      .research-line .research-label { width:100%; }
+      .hero-context { max-width:160px; }
+      .carousel-controls { gap:14px; }
+    }
+    @media(max-width:760px) {
+      :root { --gutter:24px; --header-h:80px; }
+      .wordmark strong { font-size:24px; }
+      .wordmark small { font-size:9px; }
+      .welcome-top { padding-block:26px; }
+      .welcome-location { display:none; }
+      .welcome-copy { padding-top:145px; padding-bottom:150px; }
+      .welcome-title { font-size:clamp(66px,13.2vw,100px); }
+      .welcome-copy .eyebrow { font-size:9px; margin-bottom:27px; }
+      .welcome-sub { font-size:12px; margin-top:24px; }
+      .language-choices { margin-top:30px; gap:9px; }
+      .language-choice { min-width:145px; padding:14px 17px; gap:20px; font-size:13px; }
+      .welcome-bottom { bottom:24px; }
+      .welcome-note { max-width:150px; font-size:8px; letter-spacing:.12em; }
+      .welcome-bottom .carousel-dots { display:none; }
+      .welcome-bottom .carousel-controls { gap:10px; }
+      .hero-content { padding-top:46px; padding-bottom:194px; justify-content:center; }
+      .hero-content .eyebrow { font-size:9px; margin-bottom:27px; }
+      .hero-title { font-size:clamp(40px,10vw,70px); line-height:1.07; }
+      .hero-title:lang(th) { font-size:clamp(37px,7.8vw,58px); line-height:1.35; }
+      .hero-desc { font-size:12px; max-width:310px; margin-top:23px; }
+      .hero-content .text-link { font-size:12px; margin-top:14px; }
+      .hero-slide::after { background:linear-gradient(90deg,rgba(0,43,37,.69),rgba(0,67,56,.25)),linear-gradient(0deg,rgba(0,42,36,.85),transparent 70%); }
+      .hero-bottom { bottom:24px; align-items:center; }
+      .hero-context { display:none; }
+      .hero-bottom .carousel-controls { width:100%; justify-content:flex-end; gap:12px; }
+      .hero-bottom .carousel-dots { margin-left:auto; margin-right:8px; }
+      .hero-bottom .slide-number { margin-right:5px; }
+      .scroll-indicator { bottom:93px; gap:7px; }
+      .scroll-indicator span { font-size:8px; }
+      .scroll-stem { height:30px; }
+      .introduction { padding-block:70px; }
+      .intro-grid { grid-template-columns:1fr; gap:28px; }
+      .intro-title { font-size:clamp(38px,8vw,56px); }
+      .intro-prose { font-size:14px; }
+      .research-line { gap:17px; margin-top:34px; padding-top:26px; }
+      .research-divider { display:none; }
+      .research-field { width:100%; font-size:12px; gap:14px; }
+      .research-line .research-label { margin-bottom:3px; }
+      .section-top { margin-bottom:30px; align-items:start; flex-direction:column; gap:16px; }
+      .section-title { font-size:46px; }
+      .section-top>.text-link { padding-top:0; }
+      .contact-grid { grid-template-columns:1fr; gap:50px; }
+      .contact-title { font-size:80px; }
+      .contact-invitation { max-width:330px; }
+      .contact-email { font-size:23px; }
+      .map-box { height:240px; }
+      .footer-inner { flex-wrap:wrap; gap:15px; font-size:9px; }
+      .footer-inner strong { width:100%; }
+      .footer-inner button { margin-left:auto; }
+      .pending-dialog { padding:40px 28px; }
+      .section-title:lang(th) { font-size:39px; }
+    }
+    @media(max-height:650px) and (min-width:761px) {
+      .welcome-copy { padding-block:130px 100px; }
+      .welcome-title { font-size:90px; }
+      .welcome-sub { margin-top:18px; }
+      .language-choices { margin-top:20px; }
+      .hero { min-height:600px; }
+    }
+    /* Main page: compact header, Thai type and the research bento. */
+    :root { --thai:"Anuphan",sans-serif; --thai-display:"Noto Serif Thai",serif; --sans:"DM Sans","Anuphan",system-ui,sans-serif; --header-h:68px; }
+    body:lang(th) { font-family:var(--thai); line-height:1.85; }
+    .wordmark { font-family:"DM Sans",sans-serif; }
+    .display:lang(th) { font-family:var(--thai-display); font-weight:500; line-height:1.5; letter-spacing:-.015em; }
+    .eyebrow:lang(th) { font-family:var(--thai); letter-spacing:.03em; font-size:12px; }
+    .site-header { backdrop-filter:blur(14px); background:#fcfdfbf2; }
+    .header-inner { gap:22px; min-height:var(--header-h); }
+    .site-header .wordmark { gap:2px; }
+    .site-header .wordmark strong { font-size:22px; }
+    .site-header .wordmark small { font-size:8.5px; letter-spacing:.025em; }
+    .desktop-nav { gap:clamp(13px,1.4vw,24px); }
+    .nav-link,.reward-toggle { font-size:12px; padding-block:9px; }
+    .nav-link:lang(th),.reward-toggle:lang(th) { font-size:13px; }
+    .header-actions { gap:12px; padding-left:18px; }
+    .locale-switch button { min-height:36px; min-width:22px; }
+    .hero-title:lang(th) { font-size:clamp(46px,5.3vw,76px); line-height:1.5; }
+    .hero-desc { font-size:15px; line-height:1.9; max-width:480px; }
+    .hero-content .eyebrow { font-size:11px; }
+    .hero-content .text-link { font-size:14px; }
+    .introduction { padding-block:84px 90px; }
+    .intro-grid { grid-template-columns:1.2fr 1fr; gap:clamp(35px,6vw,90px); align-items:end; }
+    .intro-title { font-size:clamp(42px,4vw,62px); }
+    .intro-title:lang(th) { font-size:clamp(36px,3.7vw,54px); }
+    .intro-title em:lang(th) { font-style:normal; font-weight:500; }
+    .intro-prose { font-size:15px; line-height:1.9; margin-bottom:5px; }
+    .lab-bento { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:minmax(222px,auto); gap:16px; margin-top:38px; }
+    .bento-card { position:relative; min-width:0; overflow:hidden; isolation:isolate; border-radius:22px; border:1px solid #d5e7df; background:var(--teal-50); color:var(--ink); display:flex; flex-direction:column; justify-content:flex-end; padding:25px; transition:transform .3s var(--ease),box-shadow .3s; }
+    .bento-card:hover { transform:translateY(-4px); box-shadow:0 12px 26px #12483b0c; }
+    .bento-card:focus-visible { outline:3px solid var(--teal-500); outline-offset:4px; }
+    .bento-card-image { position:absolute; z-index:-2; inset:0; height:100%; width:100%; object-fit:cover; transition:transform .85s var(--ease); }
+    .bento-card:hover .bento-card-image { transform:scale(1.045); }
+    .bento-card::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(0deg,#042f2ae8,#073b3190 48%,#073b3110); pointer-events:none; }
+    .bento-lab { grid-column:span 6; grid-row:span 2; color:white; min-height:460px; padding:34px; }
+    .bento-methods,.bento-genomics,.bento-chemistry,.bento-biomedical { grid-column:span 3; }
+    .bento-methods { background:#e8f2e9; }
+    .bento-methods::after { display:none; }
+    .bento-genomics::after { background:linear-gradient(0deg,#e0f2f1fa,#e0f2f1db 52%,#e0f2f133); }
+    .bento-genomics .bento-card-image { mix-blend-mode:multiply; }
+    .bento-chemistry,.bento-biomedical { color:white; }
+    .bento-chemistry::after { background:linear-gradient(0deg,#073b31f2,#073b3166 60%,transparent); }
+    .bento-biomedical::after { background:linear-gradient(0deg,#042f2af0,#042f2a40 70%,transparent); }
+    .bento-kicker { display:flex; align-items:center; gap:9px; font-size:9px; font-weight:550; letter-spacing:.1em; text-transform:uppercase; margin-bottom:11px; opacity:.8; }
+    .bento-kicker:lang(th) { letter-spacing:0; font-size:11px; }
+    .bento-card h3 { font:400 27px/1.15 var(--display); letter-spacing:-.025em; white-space:pre-line; max-width:100%; }
+    .bento-card h3:lang(th) { font-family:var(--thai-display); font-weight:500; font-size:25px; letter-spacing:0; line-height:1.5; }
+    .bento-lab h3 { font-size:clamp(35px,3.4vw,52px); max-width:490px; }
+    .bento-lab h3:lang(th) { font-size:clamp(30px,2.9vw,43px); }
+    .bento-description { font-size:12px; line-height:1.8; margin-top:11px; opacity:.82; max-width:330px; }
+    .bento-lab .bento-description { font-size:14px; max-width:340px; }
+    .bento-icon { position:absolute; top:23px; right:23px; color:var(--teal-600); }
+    .bento-icon svg { width:44px; height:44px; stroke-width:1.25; }
+    .bento-methods .bento-kicker { margin-bottom:14px; padding-right:44px; }
+    .bento-methods h3 { max-width:200px; }
+    .bento-more { margin-top:26px; display:inline-flex; align-items:center; gap:18px; font-size:12px; }
+    .bento-more svg { width:17px; height:17px; }
+    .bento-arrow { position:absolute; bottom:18px; right:18px; width:26px; height:26px; display:grid; place-items:center; border:1px solid #ffffff80; border-radius:50%; }
+    .bento-arrow svg { width:13px; height:13px; transform:rotate(-38deg); }
+    .bento-genomics .bento-arrow,.bento-methods .bento-arrow { border-color:#00796b40; color:var(--teal-700); }
+    .bento-card:not(.bento-lab) .bento-description { padding-right:22px; }
+    .contact-invitation { font-size:14px; line-height:1.9; }
+    .contact-page-link { display:table; margin-top:16px; color:var(--teal-100); }
+    @media(max-width:1190px) {
+      :root { --header-h:66px; }
+      .desktop-nav { gap:14px; }
+      .header-inner { gap:18px; }
+      .bento-card { padding:22px; }
+      .bento-lab { padding:30px; }
+      .bento-card h3 { font-size:25px; }
+      .bento-card h3:lang(th) { font-size:23px; }
+      .bento-lab h3 { font-size:39px; }
+      .bento-lab h3:lang(th) { font-size:34px; }
+      .bento-icon { top:19px; right:19px; }
+      .bento-icon svg { width:35px; height:35px; }
+    }
+    @media(max-width:1040px) {
+      .lab-bento { grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:minmax(218px,auto); }
+      .bento-lab { grid-column:span 6; grid-row:span 1; min-height:350px; }
+      .bento-card h3 { font-size:29px; }
+      .bento-card h3:lang(th) { font-size:26px; }
+      .bento-lab h3 { font-size:44px; }
+      .bento-lab h3:lang(th) { font-size:37px; }
+      .bento-icon svg { width:44px; height:44px; }
+    }
+    @media(max-width:760px) {
+      :root { --header-h:64px; }
+      .header-inner { gap:16px; }
+      .site-header .wordmark strong { font-size:21px; }
+      .site-header .wordmark small { font-size:8px; }
+      .header-actions { gap:10px; }
+      .hero-title:lang(th) { font-size:clamp(34px,7.5vw,52px); line-height:1.55; }
+      .hero-desc { font-size:13px; max-width:330px; line-height:1.9; }
+      .hero-content .eyebrow { font-size:10px; }
+      .hero-content .text-link { font-size:13px; }
+      .introduction { padding-block:62px 66px; }
+      .intro-grid { grid-template-columns:1fr; gap:22px; }
+      .intro-title { font-size:42px; }
+      .intro-title:lang(th) { font-size:30px; }
+      .intro-prose { font-size:14px; margin:0; }
+      .lab-bento { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(220px,auto); gap:12px; margin-top:28px; }
+      .bento-card { grid-column:span 1; padding:18px; border-radius:18px; }
+      .bento-lab { grid-column:span 2; min-height:350px; padding:26px; }
+      .bento-card h3 { font-size:24px; overflow-wrap:anywhere; }
+      .bento-card h3:lang(th) { font-size:21px; line-height:1.6; }
+      .bento-lab h3 { font-size:38px; }
+      .bento-lab h3:lang(th) { font-size:30px; }
+      .bento-description { font-size:11px; line-height:1.75; margin-top:9px; }
+      .bento-lab .bento-description { font-size:13px; }
+      .bento-kicker { font-size:8px; margin-bottom:10px; }
+      .bento-kicker:lang(th) { font-size:9px; }
+      .bento-icon { top:16px; right:14px; }
+      .bento-icon svg { width:30px; height:30px; }
+      .bento-methods .bento-kicker { padding-right:0; }
+      .bento-arrow { bottom:14px; right:14px; width:23px; height:23px; }
+      .bento-more { margin-top:20px; }
+    }
+    #main-site .site-header { position:fixed; inset:0 0 auto; transition:transform .42s var(--ease),opacity .32s,visibility 0s; }
+    #main-site:not(.nav-visible) .site-header { visibility:hidden; opacity:0; transform:translateY(-105%); pointer-events:none; transition-delay:0s,0s,.42s; }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation:none!important; transition:none!important; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/home-upgrade.css">
+<script id="aclab-editor-snapshot" type="application/json">{"copy":{},"blocks":[],"static":{},"anchors":{"hero":"#hero","news":"#news","find-us":"#find-us","introduction":"#introduction"}}</script>
+<link rel="stylesheet" href="assets/site-editor.css">
+<script src="assets/supabase-config.js"></script>
+<script src="assets/site-data.js"></script>
+<script src="assets/site-editor.js" data-page="main"></script>
+<link rel="stylesheet" href="assets/seo.css">
+<script id="aclab-seo-context" type="application/json">{"page":"main","sourcePath":"index.html","lang":"en","record":"","root":true,"static":true}</script>
+<script>window.ACLabSEOContext=JSON.parse(document.getElementById('aclab-seo-context').textContent);</script>
+<script src="assets/seo-core.js"></script>
+<script defer="" src="assets/seo.js" data-page="main"></script>
+<script id="aclab-public-snapshot" type="application/json">{"main":{"page_id":"main","revision":1,"content":{"news":[{"id":"from-field-to-genome","url":"","date":"","image":"fieldwork","title":{"en":"From a leaf in the field to a genome in the lab","th":"จากใบไม้ในธรรมชาติ สู่จีโนมในห้องปฏิบัติการ"},"sample":true,"summary":{"en":"An introduction to the questions connecting biodiversity, chloroplast genomes and plant research.","th":"รู้จักคำถามที่เชื่อมโยงความหลากหลายทางชีวภาพ จีโนมคลอโรพลาสต์ และการศึกษาพืช"},"category":{"en":"Research perspective","th":"มุมมองงานวิจัย"},"position":"50% 45%"},{"id":"plant-compounds","url":"","date":"","image":"discovery","title":{"en":"Exploring the chemistry of plants","th":"สำรวจสารจากพืชและเรื่องราวของพฤกษเคมี"},"sample":true,"summary":{"en":"A closer look at phytochemistry.","th":"รู้จักงานวิจัยด้านพฤกษเคมี"},"category":{"en":"Inside our science","th":"รู้จักศาสตร์ของเรา"},"position":"60% 50%"},{"id":"connected-research","url":"","date":"","image":"laboratory","title":{"en":"Where research questions come together","th":"เมื่อคำถามจากต่างศาสตร์เชื่อมโยงกัน"},"sample":true,"summary":{"en":"Connecting genomics and biomedical research.","th":"เชื่อมโยงจีโนมิกส์และชีวการแพทย์"},"category":{"en":"Lab perspectives","th":"เรื่องราวจากแล็บ"},"position":"55% 50%"}],"bento":[{"cta":{"en":"Discover our story","th":"สำรวจเรื่องราวของเรา"},"kind":"lab","image":"botanical","route":"about","title":{"en":"The AC Lab,\nup close.","th":"รู้จักแล็บ\nให้มากขึ้น"},"kicker":{"en":"About the lab","th":"เกี่ยวกับเรา"},"imageAlt":{"en":"Illustrative green plant canopy","th":"ภาพประกอบใบพืชสีเขียวในธรรมชาติ"},"position":"50% 46%","description":{"en":"Meet the lab and the questions connecting plants, molecules and discovery.","th":"รู้จักแล็บ แนววิจัย และวิธีที่เราเชื่อมโยงการค้นพบ"}},{"kind":"methods","path":"about/index.html#method-network","route":"about","title":{"en":"Explore the\nmethods.","th":"เครือข่าย\nวิธีวิจัย"},"kicker":{"en":"How we work","th":"วิธีที่เราศึกษา"},"description":{"en":"4 connected research stages.","th":"4 ช่วงวิจัยที่เชื่อมโยงกัน"}},{"kind":"genomics","path":"about/index.html?stage=systematics&node=genomics#method-network","image":"leaves","route":"about","title":{"en":"Plant\ngenomics.","th":"จีโนมิกส์พืช"},"kicker":{"en":"01 / Plant identity","th":"01 / เอกลักษณ์พืช"},"imageAlt":{"en":"Illustrative young green plant","th":"ภาพประกอบต้นพืชสีเขียว"},"position":"65% 40%","description":{"en":"Genomes, markers & relationships.","th":"จีโนม เครื่องหมาย และความสัมพันธ์"}},{"kind":"chemistry","path":"about/index.html?stage=systematics&node=chemistry#method-network","image":"chemistry","route":"about","title":{"en":"Plant\nchemistry.","th":"พฤกษเคมี"},"kicker":{"en":"02 / Natural compounds","th":"02 / สารจากธรรมชาติ"},"imageAlt":{"en":"Illustrative laboratory glassware and solutions","th":"ภาพประกอบเครื่องแก้วและสารละลายในการทดลอง"},"position":"50% 65%","description":{"en":"Explore compounds from plants.","th":"สำรวจสารประกอบจากพืช"}},{"kind":"biomedical","path":"about/index.html?stage=preclinical&node=activity#method-network","image":"microscopy","route":"about","title":{"en":"Biomedical\nresearch.","th":"ชีวการแพทย์"},"kicker":{"en":"03 / Biological activity","th":"03 / ฤทธิ์ทางชีวภาพ"},"imageAlt":{"en":"Illustrative cellular microscopy image","th":"ภาพประกอบเซลล์จากกล้องจุลทรรศน์"},"position":"50% 42%","description":{"en":"From activity to mechanisms.","th":"จากฤทธิ์สู่กลไกการทำงาน"}}],"media":{"botanical":"assets/bento-botanical.jpg","chemistry":"assets/bento-chemistry.jpg","microscopy":"assets/bento-microscopy.jpg"},"routes":{"blog":{"url":"blog/index.html","label":{"en":"Lab Blog","th":"บล็อกแล็บ"},"enabled":true},"news":{"url":"news/index.html","label":{"en":"News","th":"ข่าวสาร"},"enabled":false},"team":{"url":"team/index.html","label":{"en":"The Team","th":"ทีมวิจัย"},"enabled":true},"about":{"url":"about/index.html","label":{"en":"About","th":"เกี่ยวกับเรา"},"enabled":true},"alumni":{"url":"alumni/index.html","label":{"en":"Alumni","th":"ศิษย์เก่า"},"enabled":false},"awards":{"url":"reward/awards/index.html","label":{"en":"Awards","th":"รางวัล"},"enabled":true},"reward":{"url":"reward/index.html","label":{"en":"Honer","th":"เกียรติประวัติ"},"enabled":false},"contact":{"url":"contact/index.html","label":{"en":"Contact","th":"ติดต่อ"},"enabled":true},"funding":{"url":"reward/funding/index.html","label":{"en":"Research Funding","th":"ทุนวิจัย"},"enabled":true},"patents":{"url":"reward/patents/index.html","label":{"en":"Patents & Petty Patents","th":"สิทธิบัตรและอนุสิทธิบัตร"},"enabled":true},"product":{"url":"portfolio/index.html","label":{"en":"Product","th":"ผลิตภัณฑ์"},"enabled":true},"publication":{"url":"publication/index.html","label":{"en":"Publication","th":"ผลงานตีพิมพ์"},"enabled":true}},"contact":{"email":"raccha@kku.ac.th","address":{"en":"The AC Lab · Faculty of Science\nRoom 3124, 1st Floor, SC.03 Building\nKhon Kaen University\nKhon Kaen 40002, Thailand","th":"The AC Lab · คณะวิทยาศาสตร์\nห้อง 3124 ชั้น 1 อาคาร SC.03\nมหาวิทยาลัยขอนแก่น\nจังหวัดขอนแก่น 40002 ประเทศไทย"},"mapLink":"https://www.google.com/maps/search/?api=1&query=Faculty+of+Science+Khon+Kaen+University","mapEmbed":"https://maps.google.com/maps?q=Faculty%20of%20Science%2C%20Khon%20Kaen%20University&z=16&output=embed"},"heroSlides":[{"alt":{"en":"A pipette above a tray of laboratory tubes","th":"ภาพประกอบปิเปตและหลอดทดลอง"},"image":"discovery","title":{"en":"Reading nature.\nDiscovering more.","th":"อ่านรหัสธรรมชาติ\nค้นพบความเป็นไปได้"},"eyebrow":{"en":"The AC Lab · Plant science & beyond","th":"The AC Lab · จากพืชสู่ความรู้ใหม่"},"position":"60% 50%","description":{"en":"Exploring the connections between plant genomes, natural compounds and biomedical research.","th":"เชื่อมโยงจีโนมพืช สารจากธรรมชาติ และงานวิจัยชีวการแพทย์ เพื่อสร้างความรู้และต่อยอดการค้นพบ"}},{"alt":{"en":"Green leaves on a young plant","th":"ภาพประกอบใบสีเขียวของต้นพืช"},"image":"leaves","title":{"en":"Small questions.\nNew possibilities.","th":"จากคำถามเล็ก ๆ\nสู่การค้นพบใหม่"},"eyebrow":{"en":"Curiosity, rooted in nature","th":"ความใคร่รู้ เริ่มต้นที่ธรรมชาติ"},"position":"65% 50%","description":{"en":"From the diversity of plants to the molecules they make, there is always more to understand.","th":"จากความหลากหลายของพืช สู่สารที่พืชสร้างขึ้น ธรรมชาติยังมีเรื่องราวให้เราศึกษาอีกมาก"}},{"alt":{"en":"An illustrative laboratory workspace","th":"ภาพประกอบพื้นที่ทำงานในห้องปฏิบัติการ"},"image":"laboratory","title":{"en":"Connected science.\nShared discovery.","th":"เชื่อมโยงความรู้\nร่วมสร้างการค้นพบ"},"eyebrow":{"en":"Genomics · Phytochemistry · Biomedicine","th":"จีโนมิกส์ · พฤกษเคมี · ชีวการแพทย์"},"position":"62% 50%","description":{"en":"Bringing different perspectives together at Khon Kaen University.","th":"พื้นที่แห่งการเชื่อมโยงแนวคิดและศาสตร์ต่าง ๆ ณ มหาวิทยาลัยขอนแก่น"}}],"introSlides":[{"image":"fieldwork","position":"50% 50%"},{"image":"discovery","position":"58% 50%"},{"image":"leaves","position":"50% 55%"}],"slideInterval":6500},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"hero":"#hero","news":"#news","find-us":"#find-us","introduction":"#introduction"}},"published_at":"2026-11-07T01:12:43.073451+00:00"},"contact":{"page_id":"contact","revision":1,"content":{"hero":{"image":"visit-cover","position":"center 44%"},"media":{"visit-cover":"../assets/laboratory.jpg"},"contact":{"email":"raccha@kku.ac.th","address":{"en":"The AC Lab · Faculty of Science\nRoom 3124, 1st Floor, SC.03 Building\nKhon Kaen University\nKhon Kaen 40002, Thailand","th":"The AC Lab · คณะวิทยาศาสตร์\nห้อง 3124 ชั้น 1 อาคาร SC.03\nมหาวิทยาลัยขอนแก่น\nจังหวัดขอนแก่น 40002 ประเทศไทย"},"mapLink":"https://www.google.com/maps/search/?api=1&query=Faculty+of+Science+Khon+Kaen+University","mapEmbed":"https://maps.google.com/maps?q=Faculty%20of%20Science%2C%20Khon%20Kaen%20University&z=16&output=embed"}},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"cover":"#cover","visit":"#visit"}},"published_at":"2026-11-07T01:12:43.073451+00:00"},"about":{"page_id":"about","revision":1,"content":{"copy":{"introduction":{"en":"The AC Lab is a research group at the Faculty of Science, Khon Kaen University, led by Prof. Dr. Arunrat Chaveerach. We connect the diversity of plants with genomics, phytochemistry and biomedical investigation.","th":"The AC Lab เป็นกลุ่มวิจัย ณ คณะวิทยาศาสตร์ มหาวิทยาลัยขอนแก่น นำโดย ศ. ดร. อรุณรัตน์ ฉวีราช เราเชื่อมโยงความหลากหลายของพืชกับจีโนมิกส์ พฤกษเคมี และการศึกษาด้านชีวการแพทย์"},"principalName":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"researchSummary":{"en":"Plant identity, chemical diversity and biological activity are connected parts of our research. Each perspective helps shape the next question.","th":"เอกลักษณ์ของพืช ความหลากหลายทางเคมี และฤทธิ์ทางชีวภาพ เป็นส่วนที่เชื่อมโยงกัน โดยแต่ละมุมมองช่วยนำไปสู่คำถามวิจัยขั้นต่อไป"}},"email":"raccha@kku.ac.th","media":{"botanical":"images/botanical.jpg","chemistry":"images/chemistry.jpg","fieldwork":"images/fieldwork.jpg","principal":"images/principal.jpg","laboratory":"images/laboratory.jpg","microscopy":"images/microscopy.jpg"},"stages":[{"id":"systematics","edges":[{"to":"genomics","from":"plants"},{"to":"chemistry","from":"plants"},{"to":"relationships","from":"genomics"},{"to":"candidates","from":"chemistry"}],"image":"fieldwork","label":{"en":"Plant systematics","th":"การศึกษาพืช"},"nodes":[{"id":"plants","type":{"en":"Start here","th":"จุดเริ่มต้น"},"label":{"en":"Target plants","th":"พืชเป้าหมาย"},"mobile":[103,10],"desktop":[10,167],"methods":[{"en":"Biodiversity and focal plant groups","th":"ความหลากหลายทางชีวภาพและกลุ่มพืชเป้าหมาย"},{"en":"Taxonomic identification","th":"การระบุชนิดตามหลักอนุกรมวิธาน"},{"en":"Specimen and collection information","th":"ข้อมูลตัวอย่างและการเก็บรวบรวม"}],"description":{"en":"Begin with plant diversity and a clearly identified research specimen.","th":"เริ่มจากความหลากหลายของพืชและตัวอย่างที่ระบุเอกลักษณ์ได้ชัดเจน"}},{"id":"genomics","type":{"en":"Systematics pathway","th":"เส้นทางด้านพันธุกรรม"},"label":{"en":"Identity & genomics","th":"เอกลักษณ์และจีโนม"},"mobile":[10,230],"desktop":[365,50],"methods":[{"en":"Chloroplast-genome sequencing and assembly","th":"การหาลำดับและประกอบจีโนมคลอโรพลาสต์"},{"en":"Genome annotation","th":"การระบุและอธิบายองค์ประกอบของจีโนม"},{"en":"Comparative chloroplast genomics","th":"การเปรียบเทียบจีโนมคลอโรพลาสต์"}],"description":{"en":"Use chloroplast-genome evidence to examine plant identity and relationships.","th":"ใช้ข้อมูลจีโนมคลอโรพลาสต์เพื่อศึกษาเอกลักษณ์และความสัมพันธ์ของพืช"}},{"id":"chemistry","type":{"en":"Chemical pathway","th":"เส้นทางด้านเคมี"},"label":{"en":"Phytochemical profiling","th":"องค์ประกอบทางพฤกษเคมี"},"mobile":[196,230],"desktop":[365,284],"methods":[{"en":"GC–MS / LC–MS","th":"GC–MS / LC–MS"},{"en":"¹H NMR / ¹³C NMR","th":"¹H NMR / ¹³C NMR"},{"en":"GC–FID / HPLC","th":"GC–FID / HPLC"}],"description":{"en":"Examine the compounds a plant produces and characterize its chemical profile.","th":"วิเคราะห์สารที่พืชสร้างขึ้นและอธิบายรูปแบบองค์ประกอบทางเคมี"}},{"id":"relationships","type":{"en":"Genomic insight","th":"ความรู้จากจีโนม"},"label":{"en":"Markers & relationships","th":"เครื่องหมายและความสัมพันธ์"},"mobile":[10,445],"desktop":[730,50],"methods":[{"en":"Genetic marker discovery","th":"การค้นหาเครื่องหมายทางพันธุกรรม"},{"en":"Phylogenetic relationships","th":"ความสัมพันธ์ทางวิวัฒนาการ"},{"en":"Plant evolution","th":"วิวัฒนาการของพืช"},{"en":"Ecological research context","th":"บริบทการศึกษานิเวศวิทยาของพืช"}],"description":{"en":"Connect genomic variation with identification and evolutionary questions.","th":"เชื่อมโยงความแปรผันทางพันธุกรรมกับการจำแนกชนิดและคำถามเชิงวิวัฒนาการ"}},{"id":"candidates","type":{"en":"Research candidates","th":"สิ่งที่นำไปศึกษาต่อ"},"label":{"en":"Compounds & extracts","th":"สารและสารสกัดเป้าหมาย"},"mobile":[196,445],"desktop":[730,284],"methods":[{"en":"Plant-derived compounds and extracts","th":"สารประกอบและสารสกัดจากพืช"},{"en":"Candidate selection for drug-discovery research","th":"การคัดเลือกเป้าหมายในงานค้นคว้ายา"},{"en":"Connection to bioactivity studies","th":"เชื่อมต่อสู่การศึกษาฤทธิ์ทางชีวภาพ"}],"description":{"en":"Chemical profiles help guide the selection of extracts and compounds for further investigation.","th":"ข้อมูลพฤกษเคมีช่วยคัดเลือกสารสกัดและสารประกอบสำหรับการศึกษาในขั้นต่อไป"}}],"title":{"en":"Plant systematics & discovery","th":"อนุกรมวิธานพืชและการค้นพบ"},"caption":{"en":"Genomic and chemical evidence offer complementary ways to understand a plant.","th":"ข้อมูลจีโนมและองค์ประกอบทางเคมีเป็นหลักฐานที่ช่วยเสริมความเข้าใจเกี่ยวกับพืช"},"context":{"en":"Upstream research","th":"การวิจัยต้นน้ำ"},"imageAlt":{"en":"A forest representing plant diversity","th":"ภาพประกอบความหลากหลายของพืช"},"description":{"en":"Identify the plant, examine its chloroplast genome and profile its chemistry. These connected paths establish the identity and research potential of a specimen.","th":"ระบุชนิดพืช ศึกษาจีโนมคลอโรพลาสต์ และวิเคราะห์องค์ประกอบทางเคมี เพื่อเชื่อมโยงเอกลักษณ์ของพืชกับศักยภาพในการวิจัย"},"imagePosition":"50% 45%"},{"id":"preclinical","edges":[{"to":"selection","from":"safety"},{"to":"activity","from":"selection"},{"to":"mechanisms","from":"selection"}],"image":"microscopy","label":{"en":"Preclinical studies","th":"การทดสอบก่อนคลินิก"},"nodes":[{"id":"safety","type":{"en":"Assessment","th":"การประเมิน"},"label":{"en":"Candidate safety","th":"ความปลอดภัยของเป้าหมาย"},"mobile":[103,10],"desktop":[10,167],"methods":[{"en":"Cytotoxicity","th":"ความเป็นพิษต่อเซลล์"},{"en":"Genotoxicity","th":"ความเป็นพิษต่อสารพันธุกรรม"},{"en":"Interpretation in the relevant experimental model","th":"การแปลผลในแบบจำลองทดลองที่เกี่ยวข้อง"}],"description":{"en":"Assess toxicity-related findings before advancing a candidate within the study design.","th":"ประเมินข้อมูลด้านความเป็นพิษก่อนนำเป้าหมายไปศึกษาต่อตามแบบแผนการวิจัย"}},{"id":"selection","type":{"en":"Decision point","th":"จุดพิจารณา"},"label":{"en":"Study-specific selection","th":"คัดเลือกตามเกณฑ์การศึกษา"},"mobile":[103,205],"desktop":[365,167],"methods":[{"en":"Review toxicity and assay context","th":"พิจารณาข้อมูลความเป็นพิษร่วมกับบริบทการทดสอบ"},{"en":"Select suitable extracts or compounds","th":"คัดเลือกสารสกัดหรือสารประกอบที่เหมาะสม"},{"en":"Refine the next research question","th":"ปรับคำถามวิจัยในขั้นต่อไป"}],"description":{"en":"Select, refine or discontinue candidates according to the evidence and the purpose of the experiment.","th":"คัดเลือก ปรับแนวทาง หรือยุติการศึกษาตามหลักฐานและวัตถุประสงค์ของการทดลอง"}},{"id":"activity","type":{"en":"Functional evidence","th":"หลักฐานด้านการทำงาน"},"label":{"en":"Biological activity","th":"ฤทธิ์ทางชีวภาพ"},"mobile":[10,410],"desktop":[730,50],"methods":[{"en":"Enzyme assays","th":"การทดสอบการทำงานของเอนไซม์"},{"en":"Biomarker expression","th":"การแสดงออกของตัวบ่งชี้ทางชีวภาพ"},{"en":"Ion-channel testing","th":"การทดสอบช่องไอออน"}],"description":{"en":"Measure biological responses and investigate the functional effects of selected candidates.","th":"ตรวจวัดการตอบสนองทางชีวภาพและศึกษาผลต่อการทำงานของระบบเป้าหมาย"}},{"id":"mechanisms","type":{"en":"Molecular insight","th":"ข้อมูลระดับโมเลกุล"},"label":{"en":"Mechanisms & models","th":"กลไกและแบบจำลอง"},"mobile":[196,410],"desktop":[730,284],"methods":[{"en":"Multi-omics: genomics, transcriptomics, proteomics and metabolomics","th":"มัลติโอมิกส์: จีโนม ทรานสคริปโตม โปรตีโอม และเมแทโบโลม"},{"en":"ELISA · qRT-PCR · protein expression","th":"ELISA · qRT-PCR · การแสดงออกของโปรตีน"},{"en":"Molecular docking","th":"การจำลองการจับระดับโมเลกุล"},{"en":"Network pharmacology","th":"เภสัชวิทยาเครือข่าย"}],"description":{"en":"Combine molecular measurements and computational analyses to examine possible mechanisms.","th":"ผสานการตรวจวัดระดับโมเลกุลและการวิเคราะห์เชิงคำนวณเพื่อศึกษากลไกที่เป็นไปได้"}}],"title":{"en":"Safety, activity & biological mechanisms","th":"ความปลอดภัย ฤทธิ์ และกลไกทางชีวภาพ"},"caption":{"en":"Candidate selection considers safety findings, biological activity and the experimental context.","th":"พิจารณาผลด้านความปลอดภัย ฤทธิ์ทางชีวภาพ และบริบทของการทดลองร่วมกันในการคัดเลือกเป้าหมาย"},"context":{"en":"Evidence validation","th":"ตรวจสอบหลักฐาน"},"imageAlt":{"en":"Cellular microscopy image","th":"ภาพประกอบการศึกษาเซลล์ด้วยกล้องจุลทรรศน์"},"additional":[{"items":[{"en":"Human cell and tissue cultures (in vitro)","th":"การเพาะเลี้ยงเซลล์และเนื้อเยื่อมนุษย์ (in vitro)"},{"en":"Spheroids and organoids","th":"สเฟียรอยด์และออร์แกนอยด์"},{"en":"Cell-culture microfluidic chips","th":"ชิปไมโครฟลูอิดิกสำหรับเพาะเลี้ยงเซลล์"},{"en":"Animal models (in vivo)","th":"แบบจำลองสัตว์ทดลอง (in vivo)"},{"en":"Computational models (in silico)","th":"แบบจำลองเชิงคำนวณ (in silico)"}],"title":{"en":"Explore experimental platforms","th":"ดูแบบจำลองและระบบทดลอง"}},{"items":[{"en":"Green nanoparticle synthesis","th":"การสังเคราะห์อนุภาคนาโนด้วยวิธีสีเขียว"},{"en":"Encapsulation technologies","th":"เทคโนโลยีการห่อหุ้มสาร"}],"title":{"en":"Explore enabling technologies","th":"ดูเทคโนโลยีสนับสนุน"}}],"description":{"en":"Study safety in context, select suitable candidates and examine biological activity with complementary experimental and computational approaches.","th":"ศึกษาความปลอดภัยตามบริบทของการทดลอง คัดเลือกเป้าหมายที่เหมาะสม และตรวจสอบฤทธิ์ด้วยวิธีทดลองและการคำนวณที่เสริมกัน"},"imagePosition":"50% 50%"},{"id":"innovation","edges":[{"to":"quality","from":"prototype"},{"to":"outputs","from":"prototype"},{"to":"validated","from":"quality"},{"to":"transfer","from":"outputs"}],"image":"chemistry","label":{"en":"Product innovation","th":"การพัฒนาผลิตภัณฑ์"},"nodes":[{"id":"prototype","type":{"en":"Starting point","th":"จุดเริ่มต้น"},"label":{"en":"Prototype development","th":"พัฒนาผลิตภัณฑ์ต้นแบบ"},"mobile":[103,10],"desktop":[10,167],"methods":[{"en":"Nutraceuticals","th":"โภชนเภสัช"},{"en":"Functional foods","th":"อาหารฟังก์ชัน"},{"en":"Cosmetics","th":"เครื่องสำอาง"},{"en":"Herbal medicines","th":"ยาสมุนไพร"},{"en":"Dietary supplements","th":"ผลิตภัณฑ์เสริมอาหาร"}],"description":{"en":"Translate a research candidate into a formulation or prototype suited to its intended use.","th":"นำเป้าหมายจากการวิจัยมาพัฒนาเป็นสูตรหรือต้นแบบให้เหมาะกับวัตถุประสงค์การใช้"}},{"id":"quality","type":{"en":"Validation","th":"การทดสอบ"},"label":{"en":"Safety & quality tests","th":"ทดสอบความปลอดภัยและคุณภาพ"},"mobile":[10,230],"desktop":[365,50],"methods":[{"en":"Irritation and sensitisation tests","th":"การทดสอบการระคายเคืองและการก่อการแพ้"},{"en":"Toxicity studies","th":"การศึกษาความเป็นพิษ"},{"en":"Stability tests","th":"การทดสอบความคงตัว"},{"en":"Contamination and heavy-metal tests","th":"การทดสอบการปนเปื้อนและโลหะหนัก"}],"description":{"en":"Build evidence appropriate to the formulation, intended use and product category.","th":"สร้างหลักฐานให้สอดคล้องกับสูตร วัตถุประสงค์การใช้ และประเภทผลิตภัณฑ์"}},{"id":"outputs","type":{"en":"Research outputs","th":"ผลลัพธ์จากงานวิจัย"},"label":{"en":"Publication & IP","th":"ผลงานตีพิมพ์และทรัพย์สินทางปัญญา"},"mobile":[196,230],"desktop":[365,284],"methods":[{"en":"Peer-reviewed publications","th":"ผลงานตีพิมพ์ในวารสารวิชาการ"},{"en":"Patents","th":"สิทธิบัตร"},{"en":"Petty patents","th":"อนุสิทธิบัตร"}],"description":{"en":"Document research findings and consider suitable protection for the innovation.","th":"เผยแพร่ข้อค้นพบและพิจารณาการคุ้มครองนวัตกรรมอย่างเหมาะสม"}},{"id":"validated","type":{"en":"Development output","th":"ผลจากการพัฒนา"},"label":{"en":"Evidence-backed prototype","th":"ต้นแบบที่มีหลักฐานรองรับ"},"mobile":[10,445],"desktop":[730,50],"methods":[{"en":"Safety and quality evidence","th":"หลักฐานด้านความปลอดภัยและคุณภาพ"},{"en":"Prototype refinement","th":"การปรับปรุงต้นแบบ"},{"en":"Preparation for product-specific registration","th":"การเตรียมข้อมูลตามประเภทผลิตภัณฑ์"}],"description":{"en":"Bring the prototype together with its study results and quality documentation.","th":"รวบรวมต้นแบบ ผลการศึกษา และเอกสารคุณภาพ เพื่อใช้ประกอบการพัฒนาต่อ"}},{"id":"transfer","type":{"en":"Application pathway","th":"เส้นทางใช้ประโยชน์"},"label":{"en":"Technology transfer","th":"ถ่ายทอดเทคโนโลยี"},"mobile":[196,445],"desktop":[730,284],"methods":[{"en":"Knowledge and technology transfer","th":"การถ่ายทอดองค์ความรู้และเทคโนโลยี"},{"en":"Collaboration for product development","th":"ความร่วมมือเพื่อพัฒนาผลิตภัณฑ์"},{"en":"Commercial translation where appropriate","th":"การต่อยอดเชิงพาณิชย์ตามความเหมาะสม"}],"description":{"en":"Connect protected knowledge and research results with partners who can support further development.","th":"เชื่อมโยงองค์ความรู้และผลงานวิจัยกับพันธมิตรเพื่อพัฒนาและใช้ประโยชน์ต่อ"}}],"title":{"en":"From research candidates to a tested prototype","th":"จากเป้าหมายวิจัยสู่ต้นแบบที่ผ่านการศึกษา"},"caption":{"en":"Product development connects evidence, quality and the protection of research outputs.","th":"การพัฒนาผลิตภัณฑ์เชื่อมโยงหลักฐาน คุณภาพ และการคุ้มครองผลงานวิจัย"},"context":{"en":"Translational development","th":"การพัฒนาเพื่อใช้ประโยชน์"},"imageAlt":{"en":"Laboratory glassware and solutions","th":"ภาพประกอบเครื่องแก้วและสารละลายในงานทดลอง"},"description":{"en":"Develop a prototype, examine its safety and quality, and translate the resulting evidence into publications, intellectual property and opportunities for transfer.","th":"พัฒนาต้นแบบ ศึกษาความปลอดภัยและคุณภาพ แล้วต่อยอดหลักฐานสู่ผลงานตีพิมพ์ ทรัพย์สินทางปัญญา และโอกาสถ่ายทอดเทคโนโลยี"},"imagePosition":"50% 57%"},{"id":"registration","edges":[{"to":"evidence","from":"category"},{"to":"clinical","from":"evidence","conditional":true},{"to":"review","from":"evidence"},{"to":"review","from":"clinical","conditional":true},{"to":"translation","from":"review"}],"image":"laboratory","label":{"en":"Registration & translation","th":"ขึ้นทะเบียนและต่อยอด"},"nodes":[{"id":"category","type":{"en":"Define the route","th":"กำหนดแนวทาง"},"label":{"en":"Product category","th":"ประเภทผลิตภัณฑ์"},"mobile":[103,10],"desktop":[10,167],"methods":[{"en":"Cosmetics and foods","th":"เครื่องสำอางและอาหาร"},{"en":"Dietary supplements","th":"ผลิตภัณฑ์เสริมอาหาร"},{"en":"Herbal and medicinal products","th":"ยาสมุนไพรและผลิตภัณฑ์ยา"}],"description":{"en":"Clarify the intended use and category before identifying the evidence needed.","th":"กำหนดวัตถุประสงค์การใช้และประเภทผลิตภัณฑ์ ก่อนระบุหลักฐานที่ต้องใช้"}},{"id":"evidence","type":{"en":"Documentation","th":"การรวบรวมข้อมูล"},"label":{"en":"Required evidence","th":"หลักฐานที่เกี่ยวข้อง"},"mobile":[10,230],"desktop":[365,50],"methods":[{"en":"Product documentation","th":"เอกสารข้อมูลผลิตภัณฑ์"},{"en":"Safety and quality findings","th":"ข้อมูลความปลอดภัยและคุณภาพ"},{"en":"Category-specific evidence requirements","th":"หลักฐานตามข้อกำหนดของประเภทผลิตภัณฑ์"}],"description":{"en":"Assemble the quality, safety and other evidence relevant to the product category.","th":"รวบรวมข้อมูลคุณภาพ ความปลอดภัย และหลักฐานอื่นที่เกี่ยวข้องกับประเภทผลิตภัณฑ์"}},{"id":"clinical","type":{"en":"Conditional step","th":"ขั้นตอนตามเงื่อนไข"},"label":{"en":"Clinical studies, if needed","th":"ศึกษาทางคลินิกเมื่อจำเป็น"},"mobile":[196,230],"desktop":[365,284],"methods":[{"en":"Clinical trials, when required","th":"การทดลองทางคลินิกเมื่อจำเป็น"},{"en":"Human-population and epidemiological studies","th":"การศึกษาในประชากรมนุษย์และระบาดวิทยา"},{"en":"Study-specific clinical evidence","th":"หลักฐานทางคลินิกที่ตรงกับการศึกษา"}],"description":{"en":"Include human research when required by the product and research question.","th":"รวมการศึกษาในมนุษย์เมื่อจำเป็นตามประเภทผลิตภัณฑ์และคำถามวิจัย"}},{"id":"review","type":{"en":"Product-specific route","th":"เส้นทางตามประเภท"},"label":{"en":"Regulatory review","th":"พิจารณาและขึ้นทะเบียน"},"mobile":[10,445],"desktop":[730,50],"methods":[{"en":"Appropriate regulatory pathway","th":"แนวทางกำกับดูแลที่เกี่ยวข้อง"},{"en":"Product registration and applicable approvals","th":"การขึ้นทะเบียนและการอนุญาตที่เกี่ยวข้อง"},{"en":"Review of the supporting evidence","th":"การพิจารณาหลักฐานประกอบ"}],"description":{"en":"Follow the relevant review and registration process before the intended market use.","th":"ดำเนินการตามกระบวนการพิจารณาและขึ้นทะเบียนที่เกี่ยวข้อง ก่อนใช้ประโยชน์ในตลาดตามวัตถุประสงค์"}},{"id":"translation","type":{"en":"Translation","th":"การต่อยอด"},"label":{"en":"Manufacture & application","th":"การผลิตและใช้ประโยชน์"},"mobile":[196,445],"desktop":[730,284],"methods":[{"en":"Manufacturing and quality assurance","th":"การผลิตและการประกันคุณภาพ"},{"en":"Partnerships and market introduction","th":"พันธมิตรและการนำผลิตภัณฑ์สู่ตลาด"},{"en":"Commercialization where appropriate","th":"การใช้ประโยชน์เชิงพาณิชย์ตามความเหมาะสม"}],"description":{"en":"Connect the reviewed product with manufacturing, quality assurance and suitable partners.","th":"เชื่อมโยงผลิตภัณฑ์ที่ผ่านกระบวนการเกี่ยวข้องกับการผลิต การประกันคุณภาพ และพันธมิตรที่เหมาะสม"}}],"title":{"en":"Product-specific evidence & translation","th":"หลักฐานตามประเภทผลิตภัณฑ์และการต่อยอด"},"caption":{"en":"Clinical and registration requirements vary between cosmetics, foods, supplements, herbal medicines and medicinal products.","th":"ข้อกำหนดทางคลินิกและการขึ้นทะเบียนแตกต่างกันระหว่างเครื่องสำอาง อาหาร ผลิตภัณฑ์เสริมอาหาร ยาสมุนไพร และยา"},"context":{"en":"Downstream impact","th":"การใช้ประโยชน์ปลายน้ำ"},"imageAlt":{"en":"Illustrative laboratory workspace","th":"ภาพประกอบพื้นที่ปฏิบัติงานในห้องทดลอง"},"additional":[{"items":[{"en":"CT and ultrasonography, when relevant to a study","th":"CT และอัลตราซาวนด์ เมื่อเกี่ยวข้องกับการศึกษา"},{"en":"Nuclear imaging, when relevant to a study","th":"การถ่ายภาพเวชศาสตร์นิวเคลียร์ เมื่อเกี่ยวข้องกับการศึกษา"}],"title":{"en":"Explore specialist study platforms","th":"ดูระบบศึกษาทางคลินิกที่เกี่ยวข้อง"}}],"description":{"en":"The intended product category determines the evidence and review pathway. Clinical studies are included when required, before the appropriate route to manufacture and use.","th":"ประเภทและวัตถุประสงค์ของผลิตภัณฑ์เป็นตัวกำหนดหลักฐานและแนวทางพิจารณา โดยรวมการศึกษาทางคลินิกเมื่อจำเป็น ก่อนเข้าสู่กระบวนการผลิตและใช้ประโยชน์ที่เหมาะสม"},"imagePosition":"50% 50%"}],"visuals":{"hero":{"alt":{"en":"A canopy of green plant leaves","th":"ภาพประกอบใบพืชสีเขียวในธรรมชาติ"},"image":"botanical","position":"50% 48%"}},"researchAreas":[{"tags":{"en":"Chloroplast genomes | Genetic markers | Phylogenetics","th":"จีโนมคลอโรพลาสต์ | เครื่องหมายพันธุกรรม | วิวัฒนาการ"},"image":"fieldwork","title":{"en":"Plant genomics","th":"จีโนมิกส์พืช"},"imageAlt":{"en":"Sunlight across trees and plant diversity in a forest","th":"ภาพประกอบความหลากหลายของพืชในป่า"},"description":{"en":"We study chloroplast genomes and genetic variation to investigate plant identity, relationships and evolution.","th":"ศึกษาจีโนมคลอโรพลาสต์และความแปรผันทางพันธุกรรม เพื่อทำความเข้าใจเอกลักษณ์ ความสัมพันธ์ และวิวัฒนาการของพืช"},"imagePosition":"50% 50%"},{"tags":{"en":"Natural products | Chemical profiling | Lead compounds","th":"สารจากธรรมชาติ | องค์ประกอบทางเคมี | สารเป้าหมาย"},"image":"chemistry","title":{"en":"Phytochemistry","th":"พฤกษเคมี"},"imageAlt":{"en":"Coloured solutions in laboratory glassware","th":"ภาพประกอบสารละลายในเครื่องแก้วทดลอง"},"description":{"en":"We examine plant-derived compounds and chemical profiles, connecting plant diversity with candidates for biological investigation.","th":"ศึกษาองค์ประกอบและรูปแบบทางเคมีของสารจากพืช เพื่อเชื่อมโยงความหลากหลายของพืชกับเป้าหมายในการศึกษาทางชีวภาพ"},"imagePosition":"50% 57%"},{"tags":{"en":"Bioactivity | Toxicity | Molecular mechanisms","th":"ฤทธิ์ทางชีวภาพ | ความเป็นพิษ | กลไกระดับโมเลกุล"},"image":"microscopy","title":{"en":"Biomedical research","th":"งานวิจัยชีวการแพทย์"},"imageAlt":{"en":"Colourful cellular microscopy image","th":"ภาพประกอบเซลล์จากกล้องจุลทรรศน์"},"description":{"en":"We investigate the activity, toxicity and possible mechanisms of plant extracts and compounds, including studies in human cancer-cell models.","th":"ศึกษาฤทธิ์ ความเป็นพิษ และกลไกที่เป็นไปได้ของสารสกัดและสารจากพืช รวมถึงการศึกษาในแบบจำลองเซลล์มะเร็งมนุษย์"},"imagePosition":"50% 50%"}]},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"hero":".about-hero","story":"#about-story","genome":"#barleria-genome","closing":".closing","network":"#method-network","research":"#research"}},"published_at":"2026-11-07T01:12:57.176261+00:00"},"funding":{"page_id":"funding","revision":1,"content":{"hero":{"image":"fieldwork","position":"center 47%"},"media":{"fieldwork":"../../assets/fieldwork.jpg"},"grants":[{"id":"sample-plant-genomes","grant":{"en":"Biodiversity Research Grant","th":"ทุนวิจัยด้านความหลากหลายทางชีวภาพ"},"funder":{"en":"Example funding agency 01","th":"หน่วยงานให้ทุนตัวอย่าง 01"},"sample":true,"project":{"en":"Plant genomes for conservation","th":"จีโนมพืชเพื่อการอนุรักษ์"},"leaderId":"arunrat","fiscalYear":2569},{"id":"sample-plant-compounds","grant":{"en":"Natural Products Research Grant","th":"ทุนวิจัยด้านผลิตภัณฑ์ธรรมชาติ"},"funder":{"en":"Example funding agency 02","th":"หน่วยงานให้ทุนตัวอย่าง 02"},"sample":true,"project":{"en":"Exploring bioactive plant compounds","th":"สำรวจสารออกฤทธิ์จากพืช"},"leaderId":"runglawan","fiscalYear":2568},{"id":"sample-cell-response","grant":{"en":"Cell Biology Research Grant","th":"ทุนวิจัยด้านชีววิทยาของเซลล์"},"funder":{"en":"Example funding agency 03","th":"หน่วยงานให้ทุนตัวอย่าง 03"},"sample":true,"project":{"en":"Cellular responses to plant extracts","th":"การตอบสนองของเซลล์ต่อสารสกัดจากพืช"},"fiscalYear":2567,"leaderName":{"en":"Example project lead","th":"ตัวอย่างหัวหน้าโครงการ"}}]},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"cover":"#cover","grants":"#grants"}},"published_at":"2026-11-07T01:13:24.270497+00:00"},"awards":{"page_id":"awards","revision":1,"content":{"hero":{"image":"discovery","position":"center 42%"},"media":{"discovery":"../../assets/discovery.jpg"},"awards":[{"id":"award-2015-taipei","type":{"en":"Innovation medal","th":"เหรียญนวัตกรรม"},"year":2015,"level":"international","title":{"en":"Bronze Medal Award — 2015 Taipei International Invention Show & Technomart","th":"Bronze Medal Award — งาน 2015 Taipei International Invention Show & Technomart"},"issuer":{"en":"","th":""},"source":"","gallery":["assets/taipei-bronze-2015.jpg"],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"An international medal from Taipei recognising innovation and invention work presented in Taiwan.","th":"รางวัลเหรียญทองแดงระดับนานาชาติ จากการนำเสนอผลงานนวัตกรรมและสิ่งประดิษฐ์ในงาน Taipei International Invention Show & Technomart ที่ไทเป ประเทศไต้หวัน"}},{"id":"award-2018-gold","type":{"en":"Gold researcher honour","th":"รางวัลนักวิจัยระดับเหรียญทอง"},"year":2018,"level":"university","title":{"en":"Outstanding Researcher and Sarasin Honorary Researcher Award — Gold Level","th":"รางวัลนักวิจัยดีเด่นและนักวิจัยเกียรติคุณสารสิน ระดับทอง"},"issuer":{"en":"","th":""},"source":"","gallery":["assets/gold-award-ceremony.jpg","assets/gold-award-plaque-cutout.png"],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"University-level gold honour presented on 5 June 2018 for research distinction.","th":"รางวัลเชิดชูเกียรตินักวิจัยระดับเหรียญทอง ประจำปีพุทธศักราช 2560 และเข้ารับเมื่อวันที่ 5 มิถุนายน 2561"}},{"id":"award-2020-research-expo","type":{"en":"Research Expo medals","th":"รางวัลงานมหกรรมวิจัยแห่งชาติ"},"year":2020,"level":"national","title":{"en":"Higher-Education Innovation Awards — Thailand Research Expo 2020","th":"รางวัลผลงานนวัตกรรมสายอุดมศึกษา ในงานมหกรรมวิจัยแห่งชาติ 2563"},"issuer":{"en":"","th":""},"source":"","gallery":["assets/research-expo-medals-2020.jpg","assets/research-expo-team-2020.jpg"],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"Four bronze-medal innovations: Serum for hair roots, Natural shampoo, Amyrin for anti-acne and inflammatory wounds, and Natural Oleamide.","th":"ได้รับรางวัลเหรียญทองแดงจากผลงานนวัตกรรม 4 เรื่อง ได้แก่ Serum for hair roots, Natural shampoo, Amyrin for anti-acne and chronic/inflammatory wound และ Natural Oleamide"}},{"id":"award-2015-silver","type":{"en":"Research honour","th":"รางวัลวิจัย"},"year":2015,"level":"university","title":{"en":"Outstanding Researcher and Sarasin Honorary Researcher Award — Silver Level","th":"รางวัลนักวิจัยดีเด่นและนักวิจัยเกียรติคุณสารสิน ระดับเงิน"},"issuer":{"en":"","th":""},"source":"","gallery":[],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"University-level silver recognition for research excellence.","th":"รางวัลนักวิจัยดีเด่นและนักวิจัยเกียรติคุณสารสิน ระดับเงิน"}},{"id":"award-2016-kondisrichampa","type":{"en":"Innovation honour","th":"รางวัลเชิดชูเกียรติ"},"year":2016,"level":"university","title":{"en":"Khon Dee Sri Champa Award — Innovation and Invention Development","th":"คนดีศรีจำปา ด้านการพัฒนานวัตกรรม หรือสิ่งประดิษฐ์คิดค้น"},"issuer":{"en":"","th":""},"source":"","gallery":[],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"Recognition for innovation and invention development within the university.","th":"รางวัลคนดีศรีจำปา ด้านการพัฒนานวัตกรรม หรือสิ่งประดิษฐ์คิดค้น"}},{"id":"award-2022-community","type":{"en":"Community impact","th":"การใช้ประโยชน์ในชุมชนและสังคม"},"year":2022,"level":"university","title":{"en":"Khon Kaen University Distinguished Research Personnel Award — Community and Social / Industrial & Commercial Impact","th":"รางวัลเชิดชูเกียรติบุคลากรมหาวิทยาลัยขอนแก่น ด้านการวิจัย ด้านการใช้ประโยชน์ในชุมชนและสังคม ด้านอุตสาหกรรมและเชิงพาณิชย์"},"issuer":{"en":"","th":""},"source":"","gallery":[],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"Recognition for research translated into community, social and commercial value.","th":"รางวัลเชิดชูเกียรติด้านการวิจัย สำหรับผลงานที่นำไปใช้ประโยชน์ในชุมชน สังคม อุตสาหกรรม และเชิงพาณิชย์"}},{"id":"award-2022-diamond","type":{"en":"Top researcher honour","th":"รางวัลนักวิจัยระดับเพชร"},"year":2022,"level":"university","title":{"en":"Outstanding Researcher and Sarasin Honorary Researcher Award — Diamond Level","th":"รางวัลนักวิจัยดีเด่นและนักวิจัยเกียรติคุณสารสิน ระดับเพชร"},"issuer":{"en":"","th":""},"source":"","gallery":[],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"Top-tier university recognition for sustained research excellence.","th":"รางวัลนักวิจัยดีเด่นและนักวิจัยเกียรติคุณสารสิน ระดับเพชร"}},{"id":"award-2023-kondisrichampa-research","type":{"en":"Research honour","th":"รางวัลวิจัย"},"year":2023,"level":"university","title":{"en":"Khon Dee Sri Champa Award — Research","th":"รางวัลคนดีศรีจำปา ด้านการวิจัย"},"issuer":{"en":"","th":""},"source":"","gallery":[],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"University honour recognising research contribution and impact.","th":"รางวัลคนดีศรีจำปา ด้านการวิจัย"}},{"id":"award-2024-academic","type":{"en":"Academic achievement","th":"ผลงานวิชาการ"},"year":2024,"level":"university","title":{"en":"Khon Kaen University Honour for Academic Achievement at the 60 Years Celebration","th":"รางวัลเชิดชูเกียรติบุคลากร ด้านสร้างผลงานวิชาการ ในงาน 60 ปี แห่งการสร้างสรรค์และพัฒนาเพื่อสังคม"},"issuer":{"en":"","th":""},"source":"","gallery":[],"recipients":[{"name":{"en":"Prof. Dr. Arunrat Chaveerach","th":"ศ. ดร. อรุณรัตน์ ฉวีราช"},"role":"faculty","photo":"","memberId":"arunrat"}],"description":{"en":"Recognition for building academic output during the 60-year celebration of Khon Kaen University.","th":"รางวัลเชิดชูเกียรติบุคลากร ด้านสร้างผลงานวิชาการ ในงาน 60 ปี แห่งการสร้างสรรค์และพัฒนาเพื่อสังคม"}}]},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"cover":"#cover","awards":"#awards"}},"published_at":"2026-11-07T01:13:24.270497+00:00"},"patents":{"page_id":"patents","revision":1,"content":{"hero":{"image":"portfolio-cover","position":"center 43%"},"media":{"portfolio-cover":"../../assets/molecular-work.jpg"},"records":[{"id":"ip-19554","date":"2022-03-30","kind":"petty-granted","title":{"en":"Rice-bran-oil oleamide product","th":"ผลิตภัณฑ์โอลีเอไมด์ในน้ำมันรำข้าว"},"number":"19554","tradeName":"Nat OleA"},{"id":"ip-2001000059","date":"2019-11-15","kind":"patent-application","title":{"en":"Hair and scalp nourishing serum formula","th":"สูตรซีรั่มบำรุงเส้นผมและหนังศีรษะ"},"number":"2001000059","tradeName":"Nat Hair Serum"},{"id":"ip-21065","date":"2023-03-07","kind":"petty-granted","title":{"en":"Shampoo formula","th":"สูตรแชมพูสระผม"},"number":"21065","tradeName":"Nat Hair Shampoo"},{"id":"ip-25893","date":"2020-06-30","kind":"petty-granted","title":{"en":"Anti-inflammatory extract formula for skin wounds","th":"สูตรสารสกัดต้านการอักเสบสำหรับแผลที่ผิวหนัง"},"number":"25893","tradeName":"Nat Amy"},{"id":"ip-23068","date":"2021-12-20","kind":"petty-granted","title":{"en":"Appetite- and cholesterol-reducing product","th":"ผลิตภัณฑ์ลดความอยากอาหารและคอเลสเตอรอล"},"number":"23068","tradeName":"Nat OneC"},{"id":"ip-26211","date":"2025-08-21","kind":"petty-granted","title":{"en":"Herbal collagen-support formula","th":"สูตรสมุนไพรเสริมสร้างคอลลาเจน"},"number":"26211","tradeName":"Wonwi"},{"id":"ip-2303000724","date":"2023-03-14","kind":"petty-application","title":{"en":"Sunscreen formula containing noni fruit and lakoocha leaves","th":"สูตรครีมกันแดดที่มีส่วนประกอบผลยอและใบมะหาด"},"number":"2303000724","tradeName":"EPA Sunscreen"},{"id":"ip-2403002488","date":"2024-08-08","kind":"petty-application","title":{"en":"Plant-extract facial cleansing gel","th":"เจลล้างหน้าจากสารสกัดพืช"},"number":"2403002488","tradeName":"EPC Cleansing Gel"},{"id":"ip-2403002602","date":"2024-08-16","kind":"petty-application","title":{"en":"Laxative blend: tamarind and senna","th":"สูตรส่วนผสมยาระบาย มะขาม : มะขามแขก"},"number":"2403002602","tradeName":"Nat Lax"},{"id":"ip-2503003888","date":"2025-10-03","kind":"petty-application","title":{"en":"Reduced-sodium tom yum seasoning powder","th":"ผงปรุงรสต้มยำ ลดเค็ม"},"number":"2503003888","tradeName":""},{"id":"ip-2503003886","date":"2025-10-03","kind":"petty-application","title":{"en":"Reduced-sodium clear-soup seasoning powder","th":"ผงปรุงรสแกงจืด ลดเค็ม"},"number":"2503003886","tradeName":""},{"id":"ip-2501001075","date":"2025-02-19","kind":"patent-application","title":{"en":"Capsule formula with Kratum Noen leaf and water-spinach extracts","th":"สูตรส่วนผสมสำหรับแคปซูลที่มีสารสกัดใบกระทุ่มเนินและสารสกัดผักบุ้ง"},"number":"2501001075","tradeName":"RhynoleA"},{"id":"ip-2601003650","date":"2026-05-24","kind":"patent-application","title":{"en":"Capsule formula containing Cissus quadrangularis and Garcinia","th":"สูตรส่วนผสมสำหรับแคปซูลที่มีส่วนผสมของเพชรสังฆาตและส้มแขก"},"number":"2601003650","tradeName":""}]},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"cover":"#cover","portfolio":"#portfolio"}},"published_at":"2026-11-07T01:13:24.270497+00:00"},"team":{"page_id":"team","revision":2,"content":{"hero":{"mode":"mosaic","image":"","title":{"en":"People behind\nthe possibilities.","th":"ผู้คนที่เชื่อมโยง\nทุกการค้นพบ"},"position":"50% 40%","subtitle":{"en":"Different perspectives. Shared curiosity. Meet the people connecting questions at The AC Lab.","th":"หลากหลายมุมมอง บนความใคร่รู้เดียวกัน\nรู้จักผู้คนที่ร่วมค้นหาคำตอบไปกับ The AC Lab"}},"media":{"arunrat":"profiles/arunrat.jpg","yannick":"profiles/yannick.jpg","nisachon":"profiles/nisachon.jpg","runglawan":"profiles/runglawan.jpg","shiou-yih":"profiles/shiou-yih.webp","studentScene":"images/student.jpg","researchScene":"images/research.jpg"},"members":[{"id":"arunrat","bio":{"en":"","th":""},"name":{"en":"Arunrat Chaveerach","th":"อรุณรัตน์ ฉวีราช"},"email":"raccha@kku.ac.th","group":"pi","order":0,"photo":"arunrat","visible":true,"position":{"en":"Principal Investigator","th":"หัวหน้าทีมวิจัย"},"expertise":{"en":["Molecular systematics","Phytochemistry","Toxicity testing","Green nanotech","Drug delivery","qRT-PCR","Innovation & IP"],"th":["อนุกรมวิธานเชิงโมเลกุล","พฤกษเคมี","การทดสอบความเป็นพิษ","นาโนเทคโนโลยีสีเขียว","ระบบนำส่งยา","qRT-PCR","นวัตกรรมและทรัพย์สินทางปัญญา"]},"photoZoom":1,"affiliation":{"en":"Department of Biology\nFaculty of Science, Khon Kaen University","th":"สาขาวิชาชีววิทยา\nคณะวิทยาศาสตร์ มหาวิทยาลัยขอนแก่น"},"academicTitle":{"en":"Professor, Ph.D.","th":"ศาสตราจารย์ ดร."},"photoPosition":"50% 25%"},{"id":"runglawan","bio":{"en":"","th":""},"name":{"en":"Runglawan Sudmoon","th":"รุ่งลาวัลย์ สุดมูล"},"email":"rsudmoon@yahoo.com","group":"pi","order":1,"photo":"runglawan","visible":true,"position":{"en":"Principal Investigator","th":"หัวหน้าทีมวิจัย"},"expertise":{"en":["Biochemistry","Molecular biology","Forensic science"],"th":["ชีวเคมี","ชีววิทยาโมเลกุล","นิติวิทยาศาสตร์"]},"photoZoom":1.65,"affiliation":{"en":"Faculty of Law\nKhon Kaen University","th":"คณะนิติศาสตร์\nมหาวิทยาลัยขอนแก่น"},"academicTitle":{"en":"Assistant Professor, Ph.D.","th":"ผู้ช่วยศาสตราจารย์ ดร."},"photoPosition":"95% 65%"},{"id":"tawatchai","bio":{"en":"","th":""},"name":{"en":"Tawatchai Tanee","th":"ธวัดชัย ธานี"},"email":"tawatchai5@hotmail.com","group":"pi","order":2,"photo":"","visible":true,"position":{"en":"Principal Investigator","th":"หัวหน้าทีมวิจัย"},"expertise":{"en":["Environmental science","Biochemistry"],"th":["วิทยาศาสตร์สิ่งแวดล้อม","ชีวเคมี"]},"photoZoom":1,"affiliation":{"en":"Faculty of Environment and Resource Studies\nMahasarakham University","th":"คณะสิ่งแวดล้อมและทรัพยากรศาสตร์\nมหาวิทยาลัยมหาสารคาม"},"academicTitle":{"en":"Associate Professor, Ph.D.","th":"รองศาสตราจารย์ ดร."},"photoPosition":"50% 25%"},{"id":"yannick","bio":{"en":"","th":""},"name":{"en":"Yannick D. Benoit","th":""},"email":"ybenoit@uottawa.ca","group":"collaboration","order":3,"photo":"yannick","visible":true,"position":{"en":"Collaborator","th":"ผู้ร่วมวิจัย"},"expertise":{"en":["Molecular biology","Epigenetics","Cancer","Pharmacology","Digestive system"],"th":["ชีววิทยาโมเลกุล","อีพิเจเนติกส์","มะเร็ง","เภสัชวิทยา","ระบบทางเดินอาหาร"]},"photoZoom":1,"affiliation":{"en":"Department of Cellular and Molecular Medicine\nUniversity of Ottawa, Canada","th":"Department of Cellular and Molecular Medicine\nUniversity of Ottawa ประเทศแคนาดา"},"academicTitle":{"en":"Associate Professor, Ph.D.","th":"รองศาสตราจารย์ ดร."},"photoPosition":"50% 25%"},{"id":"shiou-yih","bio":{"en":"","th":""},"name":{"en":"Shiou Yih Lee","th":""},"email":"shiouyih.lee@newinti.edu.my","group":"collaboration","order":4,"photo":"shiou-yih","visible":true,"position":{"en":"Collaborator","th":"ผู้ร่วมวิจัย"},"expertise":{"en":["Forest biotechnology","Plant phylogenetics","Systematics & evolution","Molecular breeding","Wood forensic"],"th":["เทคโนโลยีชีวภาพป่าไม้","สายสัมพันธ์เชิงวิวัฒนาการของพืช","อนุกรมวิธานและวิวัฒนาการ","การปรับปรุงพันธุ์ระดับโมเลกุล","นิติวิทยาศาสตร์ไม้"]},"photoZoom":1,"affiliation":{"en":"INTI International University\nMalaysia","th":"INTI International University\nประเทศมาเลเซีย"},"academicTitle":{"en":"Professor, Ph.D.","th":"ศาสตราจารย์ ดร."},"photoPosition":"50% 25%"},{"id":"nisachon","bio":{"en":"","th":""},"name":{"en":"Nisachon Jangpromma","th":"นิศาชล แจ้งพรมมา"},"email":"","group":"collaboration","order":5,"photo":"nisachon","visible":true,"position":{"en":"Collaborator","th":"ผู้ร่วมวิจัย"},"expertise":{"en":["Molecular biology","Biochemistry","Proteomics","Cell culture","Biological function"],"th":["ชีววิทยาโมเลกุล","ชีวเคมี","โปรตีโอมิกส์","การเพาะเลี้ยงเซลล์","หน้าที่ทางชีวภาพ"]},"photoZoom":1.65,"affiliation":{"en":"Faculty of Science\nKhon Kaen University","th":"คณะวิทยาศาสตร์\nมหาวิทยาลัยขอนแก่น"},"academicTitle":{"en":"Assistant Professor, Ph.D.","th":"ผู้ช่วยศาสตราจารย์ ดร."},"photoPosition":"95% 65%"},{"id":"sakda","bio":{"en":"","th":""},"name":{"en":"Sakda Daduang","th":"ศักดา ดาดวง"},"email":"","group":"collaboration","order":6,"photo":"","visible":true,"position":{"en":"Collaborator","th":"ผู้ร่วมวิจัย"},"expertise":{"en":["Biochemistry","Immunological biochem","Animal cell culture","Toxicology","Proteomics","Biotechnology"],"th":["ชีวเคมี","ชีวเคมีภูมิคุ้มกัน","การเพาะเลี้ยงเซลล์สัตว์","พิษวิทยา","โปรตีโอมิกส์","เทคโนโลยีชีวภาพ"]},"photoZoom":1,"affiliation":{"en":"Faculty of Science\nKhon Kaen University","th":"คณะวิทยาศาสตร์\nมหาวิทยาลัยขอนแก่น"},"academicTitle":{"en":"Professor, Ph.D.","th":"ศาสตราจารย์ ดร."},"photoPosition":"50% 25%"},{"id":"joy","bio":{"en":"","th":""},"name":{"en":"Joy","th":"พี่จอย"},"email":"","group":"researcher","order":8,"photo":"","visible":true,"position":{"en":"Researcher","th":"นักวิจัย"},"expertise":{"en":[],"th":[]},"photoZoom":1,"affiliation":{"en":"","th":""},"academicTitle":{"en":"","th":""},"photoPosition":"50% 25%"},{"id":"angka","bio":{"en":"","th":""},"name":{"en":"Angka","th":"พี่อังกะ"},"email":"","group":"researcher","order":9,"photo":"","visible":true,"position":{"en":"Researcher","th":"นักวิจัย"},"expertise":{"en":[],"th":[]},"photoZoom":1,"affiliation":{"en":"","th":""},"academicTitle":{"en":"","th":""},"photoPosition":"50% 25%"},{"id":"researcher-03","bio":{"en":"","th":""},"name":{"en":"Researcher 03","th":"รอเพิ่มชื่อนักวิจัย"},"email":"","group":"researcher","order":10,"photo":"","visible":true,"position":{"en":"Researcher","th":"นักวิจัย"},"expertise":{"en":[],"th":[]},"photoZoom":1,"affiliation":{"en":"","th":""},"academicTitle":{"en":"","th":""},"photoPosition":"50% 25%"},{"id":"ar","bio":{"en":"","th":""},"name":{"en":"Suthawarin Siriphattharanicha","th":"สุธาวริน ศิริภัทราณิชา"},"email":"suthawarin.s@kkumail.com","group":"student","order":11,"photo":"https://nmzwvxdegtfartbhoixx.supabase.co/storage/v1/object/public/aclab-cms-public/20a00797-c9be-4995-aa1d-c66d41c6b71c.jpg","visible":true,"position":{"en":"Master degree Student","th":"นักศึกษาปริญญาโท"},"expertise":{"en":[],"th":[]},"photoZoom":1,"affiliation":{"en":"","th":""},"academicTitle":{"en":"","th":""},"photoPosition":"50% 25%"},{"id":"arnold","bio":{"en":"","th":""},"name":{"en":"Arnold","th":"อาโนล"},"email":"","group":"student","order":12,"photo":"","visible":true,"position":{"en":"Student","th":"นักศึกษา"},"expertise":{"en":[],"th":[]},"photoZoom":1,"affiliation":{"en":"","th":""},"academicTitle":{"en":"","th":""},"photoPosition":"50% 25%"},{"id":"ja","bio":{"en":"","th":""},"name":{"en":"Ja","th":"พี่จ๋า"},"email":"","group":"student","order":13,"photo":"","visible":true,"position":{"en":"Student","th":"นักศึกษา"},"expertise":{"en":[],"th":[]},"photoZoom":1,"affiliation":{"en":"","th":""},"academicTitle":{"en":"","th":""},"photoPosition":"50% 25%"}],"revision":2,"contactEmail":"raccha@kku.ac.th"},"editor":{"copy":{},"blocks":[],"static":{},"anchors":{"pi":"#pi","hero":".hero","closing":".closing","student":"#student","researcher":"#researcher","collaboration":"#collaboration"}},"published_at":"2026-11-07T01:37:43.225275+00:00"},"publication":{"page_id":"publication","content":{"hero":{"image":"leaves","position":"center 46%"},"media":{"leaves":"../assets/bento-botanical.jpg","specimen":"../assets/leaves.jpg","scope-chemistry":"","scope-biomedical":""},"topics":[{"id":"genomics","icon":"dna","name":{"th":"จีโนมและความหลากหลาย","en":"Plant genomics"},"summary":{"th":"ใช้ลำดับดีเอ็นเอเพื่อทำความเข้าใจความหลากหลายและความสัมพันธ์ของพืช","en":"Read plant diversity and evolutionary relationships through DNA sequences."}},{"id":"phytochemistry","icon":"flask","name":{"th":"พฤกษเคมี","en":"Phytochemistry"},"summary":{"th":"สำรวจองค์ประกอบทางเคมีและสารออกฤทธิ์จากพืช","en":"Profile plant chemistry and investigate compounds with biological activity."}},{"id":"cell-biology","icon":"microscope","name":{"th":"ชีววิทยาระดับเซลล์","en":"Cell and molecular biology"},"summary":{"th":"ศึกษาการตอบสนองของเซลล์และการแสดงออกของยีนในระบบทดลอง","en":"Study cellular responses and gene expression in experimental models."}}],"papers":[{"id":"hairy-fruited-eggplant-2026","title":"Intraspecific genetic variation of the hairy-fruited eggplant (Solanum lasiocarpum Dunal.) based on plastid genome sequences","authors":["Rebecca Jia Yiin Ng","Sanit Kaewdaungdee","Yangyang Liu","Arunrat Chaveerach","Xue Jing Wong","Chuan Guo","Douglas Sie Nguong Law","Shiou Yih Lee"],"journal":"Scientific Reports","year":2026,"date":"2026-01-23","reference":"2026;16(1):3223","doi":"10.1038/s41598-025-33167-4","pmid":"41577942","pmcid":"PMC12830749","pdf":"https://www.nature.com/articles/s41598-025-33167-4.pdf","topics":["genomics"],"summary":{"th":"เปรียบเทียบจีโนมพลาสติดของมะเขือขนจากหลายแหล่งตัวอย่าง เพื่ออธิบายความแปรผันภายในชนิดและสำรวจตำแหน่งดีเอ็นเอที่ใช้แยกความแตกต่างระหว่างตัวอย่าง","en":"Compares plastid genomes from different accessions of hairy-fruited eggplant to characterize variation within the species and identify informative sequence regions."},"cover":"specimen"},{"id":"barleria-bioactivity-2025","title":"Barleria extracts containing barlerin and verbascoside boost immunity and regulate CYP450 gene in prostate cancer","authors":["Sanit Kaewdaungdee","Zi Wei Sham","Hao Xuan Ho","Shiou Yih Lee","Tawatchai Tanee","Yannick D Benoit","Thomas Liehr","Sakda Daduang","Runglawan Sudmoon","Arunrat Chaveerach"],"journal":"Scientific Reports","year":2025,"date":"2025-07-01","reference":"2025;15(1):21942","doi":"10.1038/s41598-025-07397-5","pmid":"40594601","pmcid":"PMC12214807","pdf":"https://www.nature.com/articles/s41598-025-07397-5.pdf","topics":["phytochemistry","cell-biology"],"summary":{"th":"ศึกษาสารสกัดจากพืชสกุล Barleria ที่มี barlerin และ verbascoside และติดตามตัวชี้วัดด้านภูมิคุ้มกันกับการแสดงออกของยีน CYP450 ในระบบทดลอง","en":"Examines Barleria extracts containing barlerin and verbascoside and measures immune responses and CYP450 expression in experimental models."},"cover":""},{"id":"cratoxylum-resveratrol-2024","title":"A New Source and Large Quantity of Resveratrol in Cratoxylum Species and Their Activities on Normal Human and Cancer Cells","authors":["Sanit Kaewdaungdee","Tankun Banlue","Napatsakon Youngsanbhu","Mallika Naeklang","Shiou Yih Lee","Arnold Ang","Runglawan Sudmoon","Tawatchai Tanee","Sakda Daduang","Arunrat Chaveerach"],"journal":"Biology","year":2024,"date":"2024-06-01","reference":"2024;13(6):402","doi":"10.3390/biology13060402","pmid":"38927282","pmcid":"PMC11200464","pdf":"","topics":["phytochemistry","cell-biology"],"summary":{"th":"วิเคราะห์สารจากพืชสกุล Cratoxylum รวมถึงเรสเวอราทรอล และเปรียบเทียบการตอบสนองต่อสารสกัดระหว่างเซลล์มะเร็งกับเซลล์เม็ดเลือดขาวปกติในห้องปฏิบัติการ","en":"Profiles compounds including resveratrol in Cratoxylum and compares the effects of the extracts on cancer cell lines and normal human peripheral blood mononuclear cells."},"cover":""},{"id":"morinda-collagen-2023","title":"Investigation of Morinda citrifolia Activity Related Collagen Type II Synthesis Through Gene Expression","authors":["Unchaleeporn Ameamsri","Runglawan Sudmoon","Warin Wonok","Sanit Kaewdaungdee","Tawatchai Tanee","Arunrat Chaveerach"],"journal":"HAYATI Journal of Biosciences","year":2023,"date":"2023-11","reference":"2023;30(6):1194–1200","doi":"10.4308/hjb.30.6.1194-1200","pmid":"","pmcid":"","pdf":"https://journal.ipb.ac.id/hayati/article/download/46623/26264","topics":["phytochemistry","cell-biology"],"summary":{"th":"เปรียบเทียบสารสกัดจากส่วนต่าง ๆ ของต้นยอ และใช้ qRT-PCR ติดตามการแสดงออกของยีนที่เกี่ยวข้องกับคอลลาเจนชนิดที่ 2 ในเซลล์ไฟโบรบลาสต์ของมนุษย์","en":"Compares extracts from different parts of noni and uses qRT-PCR to assess type II collagen related gene expression in human dermal fibroblasts."},"cover":""},{"id":"plant-extract-enzyme-inhibition-2023","title":"High inhibition efficacy of pancreatic cholesterol esterase and porcine pancreatic lipase from natural products","authors":["Runglawan Sudmoon","Sanit Kaewdaungdee","Unchaleeporn Ameamsri","Warin Wonok","Tawatchai Tanee","Pornnarong Siripiyasing","Arunrat Chaveerach"],"journal":"Asian Journal of Agriculture and Biology","year":2023,"date":"2023","reference":"2023(4)","doi":"10.35495/ajab.2023.041","pmid":"","pmcid":"","pdf":"https://www.asianjab.com/media/2023/11/AJAB-2023-041.pdf","topics":["phytochemistry"],"summary":{"th":"วิเคราะห์องค์ประกอบของสารสกัดพืชสี่ชนิด และทดสอบการยับยั้งเอนไซม์ cholesterol esterase และ pancreatic lipase ภายใต้สภาวะการทดลอง","en":"Characterizes extracts from four plants and measures their inhibition of cholesterol esterase and pancreatic lipase under experimental conditions."},"cover":""},{"id":"cratoxylum-plastomes-2022","title":"Characterization of the plastid genome of Cratoxylum species (Hypericaceae) and new insights into phylogenetic relationships","authors":["Runglawan Sudmoon","Sanit Kaewdaungdee","Tawatchai Tanee","Pornnarong Siripiyasing","Unchaleeporn Ameamsri","Samsuddin Ahmad Syazwan","Shiou Yih Lee","Arunrat Chaveerach"],"journal":"Scientific Reports","year":2022,"date":"2022-11-05","reference":"2022;12(1):18810","doi":"10.1038/s41598-022-23639-2","pmid":"36335203","pmcid":"PMC9637187","pdf":"https://www.nature.com/articles/s41598-022-23639-2.pdf","topics":["genomics"],"summary":{"th":"เปรียบเทียบโครงสร้างและลำดับจีโนมพลาสติดของพืชสกุล Cratoxylum เพื่อศึกษาความสัมพันธ์เชิงวิวัฒนาการและหาบริเวณดีเอ็นเอที่ให้ข้อมูลสำหรับการจำแนก","en":"Compares Cratoxylum plastome structure and sequence variation to investigate evolutionary relationships and locate informative DNA regions."},"cover":""}]},"editor":{"copy":{},"static":{},"blocks":[],"anchors":{"cover":"#cover","scope":"#research-scope","papers":"#publications"}}},"blog":{"page_id":"blog","content":{"hero":{"image":"laboratory","position":"center 48%"},"categories":[{"id":"genomics","name":{"th":"จีโนมพืช","en":"Plant genomics"}},{"id":"phytochemistry","name":{"th":"พฤกษเคมี","en":"Phytochemistry"}},{"id":"lab-notes","name":{"th":"บันทึกจากแล็บ","en":"Lab notes"}},{"id":"cell-biology","name":{"th":"ชีววิทยาของเซลล์","en":"Cell biology"}}],"tags":[{"id":"plastome","name":{"th":"คลอโรพลาสต์","en":"Chloroplast"}},{"id":"barcoding","name":{"th":"ดีเอ็นเอบาร์โค้ด","en":"DNA barcoding"}},{"id":"plant-compounds","name":{"th":"สารจากพืช","en":"Plant compounds"}},{"id":"reproducibility","name":{"th":"การทำซ้ำ","en":"Reproducibility"}},{"id":"cell-culture","name":{"th":"การเพาะเลี้ยงเซลล์","en":"Cell culture"}}],"media":{"laboratory":"../assets/laboratory.jpg","botanical":"../assets/bento-botanical.jpg","chemistry":"../assets/bento-chemistry.jpg","fieldwork":"../assets/fieldwork.jpg","leaves":"../assets/leaves.jpg","cells":"../assets/bento-microscopy.jpg"},"posts":[{"id":"from-leaf-to-plastome","title":{"th":"จากใบไม้สู่แผนที่จีโนม","en":"From a leaf to a genome map"},"summary":{"th":"ติดตามเส้นทางของตัวอย่างพืช ตั้งแต่การบันทึกแหล่งเก็บ สู่การประกอบจีโนมคลอโรพลาสต์และเปรียบเทียบลำดับดีเอ็นเอ","en":"Follow a plant sample from collection records to a chloroplast genome assembly and sequence comparison."},"category":"genomics","tags":["plastome","reproducibility"],"cover":"botanical","coverPosition":"center center","authorId":"sample-editor","date":"","status":"published","sample":true,"featured":true,"sections":[{"heading":{"th":"เริ่มจากข้อมูลของตัวอย่าง","en":"Start with the specimen"},"paragraphs":[{"th":"ก่อนเข้าสู่ขั้นตอนอ่านลำดับดีเอ็นเอ ให้เก็บรหัสตัวอย่างและข้อมูลแหล่งที่มาไว้คู่กัน รหัสเดียวกันควรตามไปถึงไฟล์ลำดับ เพื่อให้ย้อนกลับมาดูได้ว่าผลแต่ละชุดมาจากพืชต้นไหน","en":"Keep each sample identifier with its collection record before sequencing. Carry that identifier into the sequence files so that an assembly can always be traced to its specimen."}]},{"heading":{"th":"ประกอบแล้วตรวจสอบ","en":"Assemble and verify"},"paragraphs":[{"th":"นำชิ้นส่วนลำดับมาประกอบเป็นจีโนมพลาสติด แล้วตรวจสอบความต่อเนื่อง บริเวณลำดับซ้ำ และความสอดคล้องกับข้อมูลที่อ่านได้ การเปรียบเทียบตัวอย่างจากหลายพื้นที่ช่วยให้เห็นตำแหน่งที่ลำดับเปลี่ยนไปภายในชนิดเดียวกัน","en":"Assemble the reads into a plastome and check continuity, repeat boundaries, and read support. Comparing accessions from different locations can reveal variation within a single species."}]}],"sources":[{"name":"Ng et al. · Scientific Reports (2026)","url":"https://doi.org/10.1038/s41598-025-33167-4"}]},{"id":"plant-extracts-and-questions","title":{"th":"สารสกัดจากพืชบอกอะไรเราได้บ้าง","en":"What can a plant extract tell us?"},"summary":{"th":"แยกคำถามเรื่ององค์ประกอบทางเคมีออกจากคำถามเรื่องฤทธิ์ทางชีวภาพ แล้วค่อยเชื่อมผลจากทั้งสองการทดลอง","en":"Ask separately what an extract contains and what it does in a biological assay, then connect the evidence."},"category":"phytochemistry","tags":["plant-compounds"],"cover":"chemistry","coverPosition":"center center","authorId":"sample-editor","date":"","status":"published","sample":true,"featured":false,"sections":[{"heading":{"th":"รู้ก่อนว่ามีสารอะไร","en":"Begin with composition"},"paragraphs":[{"th":"ชนิดพืช ส่วนของพืช และตัวทำละลายเป็นข้อมูลสำคัญของสารสกัด เมื่อต้องเปรียบเทียบสารสกัดหลายชุด ควรบันทึกเงื่อนไขเหล่านี้ให้ครบ เพื่ออธิบายได้ว่าองค์ประกอบที่ต่างกันสัมพันธ์กับขั้นตอนใด","en":"Plant identity, tissue, and extraction solvent belong in the description of an extract. Record them consistently when comparing extracts so differences in composition can be traced to the preparation."}]},{"heading":{"th":"ทดสอบฤทธิ์แยกเป็นอีกคำถาม","en":"Measure biological activity"},"paragraphs":[{"th":"ผลการวิเคราะห์เคมีช่วยเลือกสารที่น่าสนใจ จากนั้นจึงออกแบบการทดสอบฤทธิ์พร้อมชุดควบคุม หากสารสกัดมีสารหลายชนิด การทดลองกับสารเดี่ยวเป็นวิธีหนึ่งที่ช่วยแยกบทบาทขององค์ประกอบแต่ละตัว","en":"Chemical profiling can help prioritize compounds for a separate assay with suitable controls. Testing isolated compounds is one way to explore their individual contributions to a mixture's activity."}]}],"sources":[{"name":"Kaewdaungdee et al. · Biology (2024)","url":"https://doi.org/10.3390/biology13060402"}]},{"id":"barcode-reference-library","title":{"th":"ดีเอ็นเอบาร์โค้ดต้องเทียบกับอะไร","en":"What does a DNA barcode match against?"},"summary":{"th":"ฐานข้อมูลอ้างอิงเชื่อมลำดับดีเอ็นเอกับตัวอย่างที่ระบุชนิดไว้ คุณภาพของข้อมูลนั้นกำหนดว่าเราตีความผลได้ไกลแค่ไหน","en":"Reference libraries connect DNA sequences to identified specimens. Their coverage and quality shape what a match can tell us."},"category":"genomics","tags":["barcoding","plastome"],"cover":"leaves","coverPosition":"center center","authorId":"sample-editor","date":"","status":"published","sample":true,"featured":false,"sections":[{"heading":{"th":"ลำดับอ้างอิงควรย้อนกลับไปหาตัวอย่างได้","en":"Trace a reference to its specimen"},"paragraphs":[{"th":"การเปรียบเทียบดีเอ็นเอบาร์โค้ดเริ่มจากลำดับอ้างอิงที่มีชื่อชนิดและข้อมูลตัวอย่างชัดเจน เมื่อหลายชนิดให้ลำดับคล้ายกัน ควรดูความครอบคลุมของฐานข้อมูลและพิจารณาหลักฐานจากลักษณะของพืชร่วมด้วย","en":"A barcode comparison starts with reference sequences linked to identified specimens. If several species have similar sequences, examine reference coverage and consider evidence from plant morphology."}]},{"heading":{"th":"เลือกบริเวณให้ตรงกับกลุ่มพืช","en":"Choose regions for the group"},"paragraphs":[{"th":"จีโนมพลาสติดทั้งชุดเปิดโอกาสให้เปรียบเทียบหลายบริเวณพร้อมกัน บริเวณที่แยกชนิดได้ดีในพืชกลุ่มหนึ่งควรทดสอบอีกครั้งก่อนใช้กับกลุ่มอื่น","en":"Whole plastomes let researchers compare many candidate regions at once. A region that distinguishes species in one group should be evaluated before it is used in another."}]}],"sources":[{"name":"Sudmoon et al. · Scientific Reports (2022)","url":"https://doi.org/10.1038/s41598-022-23639-2"}]},{"id":"a-lab-notebook-that-travels","title":{"th":"บันทึกงานแล็บให้กลับมาทำซ้ำได้","en":"A lab notebook you can return to"},"summary":{"th":"เริ่มจากรหัสตัวอย่าง เงื่อนไขที่ใช้ และเหตุผลที่ปรับวิธี เพื่อให้คนอื่นตามรอยการทดลองได้","en":"Record sample IDs, experimental conditions, and changes to the protocol so another person can follow your work."},"category":"lab-notes","tags":["reproducibility"],"cover":"fieldwork","coverPosition":"center center","authorId":"sample-editor","date":"","status":"published","sample":true,"featured":false,"sections":[{"heading":{"th":"ใช้รหัสเดียวตลอดเส้นทาง","en":"Keep a consistent identifier"},"paragraphs":[{"th":"รหัสที่ติดบนหลอดควรตรงกับสมุดบันทึกและชื่อไฟล์ผลการทดลอง เมื่อแบ่งตัวอย่างออกเป็นหลายส่วน ให้จดความสัมพันธ์ระหว่างรหัสหลักกับรหัสย่อยทันที","en":"Use the same identifier on the tube, in the notebook, and in the result files. When a sample is divided, record the relationship between the parent ID and its aliquots."}]},{"heading":{"th":"จดเหตุผลของการเปลี่ยนแปลง","en":"Record the reason for a change"},"paragraphs":[{"th":"ถ้าเปลี่ยนเวลา อุณหภูมิ หรือวิธีวิเคราะห์ ให้จดทั้งค่าที่ใช้จริงและเหตุผล การบันทึกผลที่ต่างจากที่คาดช่วยให้กลับมาหาสาเหตุได้เมื่อเปรียบเทียบการทดลองรอบถัดไป","en":"If you change a duration, temperature, or analysis method, record the actual setting and the reason. Document unexpected observations so they can be compared with subsequent runs."}]}],"sources":[]},{"id":"reading-a-cell-assay","title":{"th":"อ่านผลทดลองระดับเซลล์อย่างไร","en":"How to read a cell assay"},"summary":{"th":"มองที่ชนิดเซลล์ ชุดควบคุม และสิ่งที่เครื่องมือวัด ก่อนสรุปความหมายจากกราฟ","en":"Check the cell model, controls, and measured endpoint before interpreting the bars on a graph."},"category":"cell-biology","tags":["cell-culture","plant-compounds"],"cover":"cells","coverPosition":"center center","authorId":"sample-editor","date":"","status":"published","sample":true,"featured":false,"sections":[{"heading":{"th":"ดูว่าใช้เซลล์อะไรและวัดอะไร","en":"Identify the model and endpoint"},"paragraphs":[{"th":"เริ่มจากชื่อเซลล์ ระยะเวลาที่สัมผัสสาร และตัวชี้วัดที่ใช้ ค่าความมีชีวิตของเซลล์ การแสดงออกของยีน และการเกิด DNA damage ตอบคำถามคนละแบบ จึงต้องดูว่ากราฟกำลังแสดงค่าใด","en":"Start with the cell model, exposure time, and measured endpoint. Viability, gene expression, and DNA damage each answer a different question, so identify what the graph measures first."}]},{"heading":{"th":"เทียบกับชุดควบคุมก่อนอ่านผล","en":"Read the controls alongside the result"},"paragraphs":[{"th":"ดูว่าชุดควบคุมใช้เงื่อนไขใดและผลมีความแปรปรวนแค่ไหน การเปรียบเทียบเซลล์แต่ละชนิดภายใต้เงื่อนไขเดียวกันช่วยให้ตีความผลในขอบเขตของระบบทดลองนั้น","en":"Check the control condition and the variability of the measurements. Comparing cell types under the same conditions helps keep interpretation within the scope of the assay."}]}],"sources":[{"name":"Kaewdaungdee et al. · Scientific Reports (2025)","url":"https://doi.org/10.1038/s41598-025-07397-5"}]}],"authors":{"sample-editor":{"name":{"th":"กองบรรณาธิการตัวอย่าง","en":"Sample editorial desk"},"photo":"","photoPosition":"50% 50%","photoZoom":1}}},"editor":{"copy":{},"static":{},"blocks":[],"anchors":{"cover":"#cover","posts":"#posts"}}}}</script><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://theaclab.in.th/"><link rel="alternate" hreflang="th" href="https://theaclab.in.th/th/"><link rel="alternate" hreflang="en" href="https://theaclab.in.th/en/"><link rel="alternate" hreflang="x-default" href="https://theaclab.in.th/"><meta property="og:title" content="Welcome to The AC Lab | Khon Kaen University"><meta property="og:description" content="Choose Thai or English to explore The AC Lab at Khon Kaen University."><meta property="og:url" content="https://theaclab.in.th/"><meta property="og:type" content="website"><meta property="og:site_name" content="The AC Lab"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://theaclab.in.th/assets/aclab-logo-512.png"><meta property="og:image:alt" content="The AC Lab"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Welcome to The AC Lab | Khon Kaen University"><meta name="twitter:description" content="Choose Thai or English to explore The AC Lab at Khon Kaen University."><meta name="twitter:image" content="https://theaclab.in.th/assets/aclab-logo-512.png"><script id="aclab-structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ResearchOrganization"],"@id":"https://theaclab.in.th/#lab","name":"The AC Lab","alternateName":["TheACLab"],"url":"https://theaclab.in.th/","logo":{"@type":"ImageObject","url":"https://theaclab.in.th/assets/aclab-logo-512.png","width":512,"height":512},"parentOrganization":{"@type":"CollegeOrUniversity","name":"Khon Kaen University","url":"https://www.kku.ac.th/"},"email":"raccha@kku.ac.th","knowsAbout":["Plant genomics","Phytochemistry","Biomedical research"]},{"@type":"WebSite","@id":"https://theaclab.in.th/#website","name":"The AC Lab","alternateName":["TheACLab"],"url":"https://theaclab.in.th/","publisher":{"@id":"https://theaclab.in.th/#lab"},"inLanguage":["th","en"]},{"@type":"WebPage","@id":"https://theaclab.in.th/#webpage","url":"https://theaclab.in.th/","name":"Welcome to The AC Lab | Khon Kaen University","description":"Choose Thai or English to explore The AC Lab at Khon Kaen University.","inLanguage":"en","isPartOf":{"@id":"https://theaclab.in.th/#website"},"about":{"@id":"https://theaclab.in.th/#lab"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The AC Lab","item":"https://theaclab.in.th/en/"}]}]}</script><link rel="icon" type="image/png" href="https://theaclab.in.th/assets/aclab-logo-64.png"><link rel="apple-touch-icon" type="image/png" href="https://theaclab.in.th/assets/aclab-logo-180.png">
+<link rel="stylesheet" href="assets/nong-genome.css">
+<script defer src="assets/nong-genome.js"></script>
+<link rel="stylesheet" href="assets/genome-news.css">
+<script defer src="assets/genome-news.js"></script>
+<script defer src="assets/aclab-wow.js"></script>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"></path></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"></path></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="2.5"></path></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"></path></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="19" cy="19" r="2"></circle><path d="M7 12h4a4 4 0 0 0 4-4V5h2M11 12a4 4 0 0 1 4 4v3h2"></path></symbol>
+  </svg>
+  <a class="skip-link" href="https://theaclab.in.th/#main-content" data-i18n="skip" hidden="">Skip to content</a>
+
+  <section id="welcome" class="welcome" aria-label="Welcome to The AC Lab" data-carousel="intro">
+    <div class="welcome-media" id="welcome-media" aria-hidden="true"><img src="assets/fieldwork.jpg" alt="" style="object-position: 50% 50%;" class="is-active"><img src="assets/discovery.jpg" alt="" style="object-position: 58% 50%;"><img src="assets/leaves.jpg" alt="" style="object-position: 50% 55%;"></div>
+    <div class="welcome-shade"></div>
+    <div class="welcome-top wrap">
+      <div class="wordmark aclab-brand"><img class="aclab-logo" src="assets/aclab-logo-256.png" alt="" width="46" height="46"><span class="aclab-brand-copy"><strong data-aclab-text="text-001">The AC Lab</strong><small data-aclab-text="text-002">KhonKaen University</small></span></div>
+      <span class="welcome-location" data-aclab-text="text-003">Khon Kaen, Thailand</span>
+    </div>
+    <div class="welcome-copy wrap">
+      <p class="eyebrow" data-aclab-text="text-004">A place for discovery</p>
+      <h1 class="display welcome-title" lang="en"><span class="aclab-edit-run" data-aclab-text="text-005">Curiosity</span><br><span class="aclab-edit-run" data-aclab-text="text-006">starts</span> <em data-aclab-text="text-007">here.</em></h1>
+      <p class="welcome-sub" lang="th" data-aclab-text="text-008">ยินดีต้อนรับสู่ The AC Lab มหาวิทยาลัยขอนแก่น</p>
+      <div class="language-choices" aria-label="Choose your language / เลือกภาษา" data-aclab-aria-label="text-009">
+        <a class="language-choice" data-enter="th" lang="th" href="https://theaclab.in.th/th/"><span data-aclab-text="text-010">ภาษาไทย</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+        <a class="language-choice" data-enter="en" lang="en" href="https://theaclab.in.th/en/"><span data-aclab-text="text-011">English</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      </div>
+    </div>
+    <div class="welcome-bottom wrap">
+      <span class="welcome-note" data-aclab-text="text-012">Nature. Science. Possibility.</span>
+      <div class="carousel-controls" data-controls="intro"><span class="slide-number">01 <span class="total">/ 03</span></span><div class="carousel-dots"><button class="carousel-dot" type="button" aria-label="Go to slide 1" aria-pressed="true"></button><button class="carousel-dot" type="button" aria-label="Go to slide 2" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Go to slide 3" aria-pressed="false"></button></div><div class="carousel-arrows"><button class="circle-button" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#left"></use></svg></button><button class="circle-button" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#arrow"></use></svg></button></div><button class="pause-button" type="button" aria-label="Pause slideshow" aria-pressed="false"><svg aria-hidden="true"><use href="#pause"></use></svg></button></div>
+    </div>
+  </section>
+
+  <div id="main-site" hidden="">
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="wordmark aclab-brand" href="https://theaclab.in.th/#main-content" aria-label="The AC Lab home" data-aclab-aria-label="text-013"><img class="aclab-logo" src="assets/aclab-logo-256.png" alt="" width="46" height="46"><span class="aclab-brand-copy"><strong data-aclab-text="text-014">The AC Lab</strong><small data-aclab-text="text-015">KhonKaen University</small></span></a>
+        <nav class="desktop-nav" aria-label="Main navigation" id="desktop-nav"><a class="nav-link" data-route="about" href="https://theaclab.in.th/en/about/">About</a><a class="nav-link" data-route="team" href="https://theaclab.in.th/en/team/">The Team</a><a class="nav-link" data-route="publication" href="https://theaclab.in.th/en/publications/">Publication</a><a class="nav-link" data-route="blog" href="https://theaclab.in.th/en/lab-blog/">Lab Blog</a><div class="reward-nav"><button class="reward-toggle" type="button" id="reward-toggle" aria-expanded="false" aria-controls="reward-menu">Honer<svg aria-hidden="true"><use href="#chevron"></use></svg></button><div class="reward-menu" id="reward-menu" hidden=""><a data-route="funding" href="https://theaclab.in.th/en/research-funding/">Research Funding</a><a data-route="awards" href="https://theaclab.in.th/en/awards/">Awards</a><a data-route="patents" href="https://theaclab.in.th/en/patents/">Patents &amp; Petty Patents</a></div></div><a class="nav-link" data-route="product" href="product/index.html?lang=en">Product</a><a class="nav-link" data-route="alumni" href="alumni/index.html?lang=en">Alumni</a><a class="nav-link" data-route="contact" href="https://theaclab.in.th/en/contact/">Contact</a></nav>
+        <div class="header-actions">
+          <div class="locale-switch" aria-label="Language" data-aclab-aria-label="text-016">
+            <button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false" data-aclab-aria-label="text-017" data-aclab-text="text-018">TH</button><span aria-hidden="true"></span>
+            <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true" data-aclab-aria-label="text-019" data-aclab-text="text-020">EN</button>
+          </div>
+          <button type="button" class="menu-toggle" id="open-menu" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false" data-i18n-aria="openMenu" aria-label="Open navigation"><svg aria-hidden="true"><use href="#menu"></use></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero" id="hero" data-carousel="hero" aria-roledescription="carousel" data-i18n-aria="researchHighlights" aria-label="Research highlights">
+        <div class="hero-slides" id="hero-slides"><article class="hero-slide is-active" aria-roledescription="slide" aria-label="1 / 3" aria-hidden="false"><img src="assets/discovery.jpg" alt="A pipette above a tray of laboratory tubes" style="object-position: 60% 50%;" class="hero-image"><div class="hero-content wrap"><p class="eyebrow">The AC Lab · Plant science &amp; beyond</p><h1 class="display hero-title" tabindex="-1"><span>Reading nature.</span><span>Discovering more.</span></h1><p class="hero-desc">Exploring the connections between plant genomes, natural compounds and biomedical research.</p><a class="text-link" data-route="about" href="https://theaclab.in.th/en/about/"><span>Explore our research</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a></div></article><article class="hero-slide" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true"><img src="assets/leaves.jpg" alt="Green leaves on a young plant" style="object-position: 65% 50%;" class="hero-image"><div class="hero-content wrap"><p class="eyebrow">Curiosity, rooted in nature</p><h1 class="display hero-title" tabindex="-1"><span>Small questions.</span><span>New possibilities.</span></h1><p class="hero-desc">From the diversity of plants to the molecules they make, there is always more to understand.</p><a class="text-link" data-route="about" href="https://theaclab.in.th/en/about/"><span>Explore our research</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a></div></article><article class="hero-slide" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true"><img src="assets/laboratory.jpg" alt="An illustrative laboratory workspace" style="object-position: 62% 50%;" class="hero-image"><div class="hero-content wrap"><p class="eyebrow">Genomics · Phytochemistry · Biomedicine</p><h1 class="display hero-title" tabindex="-1"><span>Connected science.</span><span>Shared discovery.</span></h1><p class="hero-desc">Bringing different perspectives together at Khon Kaen University.</p><a class="text-link" data-route="about" href="https://theaclab.in.th/en/about/"><span>Explore our research</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a></div></article></div>
+        <div class="hero-bottom wrap">
+          <p class="hero-context" data-i18n="heroContext">Plant genomics · Phytochemistry · Biomedicine</p>
+          <div class="carousel-controls" data-controls="hero"><span class="slide-number">01 <span class="total">/ 03</span></span><div class="carousel-dots"><button class="carousel-dot" type="button" aria-label="Go to slide 1" aria-pressed="true"></button><button class="carousel-dot" type="button" aria-label="Go to slide 2" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Go to slide 3" aria-pressed="false"></button></div><div class="carousel-arrows"><button class="circle-button" type="button" aria-label="Previous slide"><svg aria-hidden="true"><use href="#left"></use></svg></button><button class="circle-button" type="button" aria-label="Next slide"><svg aria-hidden="true"><use href="#arrow"></use></svg></button></div><button class="pause-button" type="button" aria-label="Pause slideshow" aria-pressed="false"><svg aria-hidden="true"><use href="#pause"></use></svg></button></div>
+        </div>
+        <a href="https://theaclab.in.th/#introduction" class="scroll-indicator" data-i18n-aria="scrollDown" aria-label="Scroll to discover the lab"><i class="scroll-stem" aria-hidden="true"></i><span data-i18n="scroll">Scroll to discover</span></a>
+      </section>
+
+      <section class="introduction" id="introduction" aria-labelledby="intro-title">
+        <div class="wrap">
+          <div class="intro-grid reveal">
+            <div>
+              <p class="eyebrow" data-i18n="introEyebrow">Rooted in curiosity</p>
+              <h2 class="display intro-title" id="intro-title"><span data-i18n="introLine1">From understanding nature</span><br><em data-i18n="introLine2">to exploring possibilities.</em></h2>
+            </div>
+            <div class="intro-prose">
+              <p data-i18n="introBody">At The AC Lab, we connect plant genomics, phytochemistry and biomedical research. Our work begins with a simple question: what can we learn from the plants around us?</p>
+            </div>
+          </div>
+          
+          <div class="home-pillars reveal"><div class="home-pillar-list"><span class="home-pillar"><span class="home-pillar-num">01</span><span data-i18n="field1">Plant genomics</span></span><span class="home-pillar-sep" aria-hidden="true"></span><span class="home-pillar"><span class="home-pillar-num">02</span><span data-i18n="field2">Phytochemistry</span></span><span class="home-pillar-sep" aria-hidden="true"></span><span class="home-pillar"><span class="home-pillar-num">03</span><span data-i18n="field3">Biomedical research</span></span></div><a class="home-team-pill" data-route="team" href="https://theaclab.in.th/en/team/"><span data-i18n="meetTeam">Meet our team</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
+          <div class="lab-bento reveal" id="lab-bento" role="group" data-i18n-aria="bentoLabel" aria-label="Explore The AC Lab and its research"><a class="bento-card bento-lab" data-route="about" href="https://theaclab.in.th/en/about/" aria-label="The AC Lab, up close. — Meet the lab and the questions connecting plants, molecules and discovery."><img src="assets/bento-botanical.jpg" alt="Illustrative green plant canopy" style="object-position: 50% 46%;" class="bento-card-image" loading="lazy" decoding="async"><span class="bento-kicker">About the lab</span><h3>The AC Lab,
+up close.</h3><p class="bento-description">Meet the lab and the questions connecting plants, molecules and discovery.</p><span class="bento-more">Discover our story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></a><a class="bento-card bento-methods" data-route="about" href="https://theaclab.in.th/en/about/#method-network" data-route-path="about/index.html#method-network" aria-label="Explore the methods. — 4 connected research stages."><span class="bento-icon" aria-hidden="true"><svg aria-hidden="true"><use href="#branch"></use></svg></span><span class="bento-kicker">How we work</span><h3>Explore the
+methods.</h3><p class="bento-description">4 connected research stages.</p><span class="bento-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a><a class="bento-card bento-genomics" data-route="about" href="https://theaclab.in.th/en/about/?stage=systematics&amp;node=genomics#method-network" data-route-path="about/index.html?stage=systematics&amp;node=genomics#method-network" aria-label="Plant genomics. — Genomes, markers &amp; relationships."><img src="assets/leaves.jpg" alt="Illustrative young green plant" style="object-position: 65% 40%;" class="bento-card-image" loading="lazy" decoding="async"><span class="bento-kicker">01 / Plant identity</span><h3>Plant
+genomics.</h3><p class="bento-description">Genomes, markers &amp; relationships.</p><span class="bento-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a><a class="bento-card bento-chemistry" data-route="about" href="https://theaclab.in.th/en/about/?stage=systematics&amp;node=chemistry#method-network" data-route-path="about/index.html?stage=systematics&amp;node=chemistry#method-network" aria-label="Plant chemistry. — Explore compounds from plants."><img src="assets/bento-chemistry.jpg" alt="Illustrative laboratory glassware and solutions" style="object-position: 50% 65%;" class="bento-card-image" loading="lazy" decoding="async"><span class="bento-kicker">02 / Natural compounds</span><h3>Plant
+chemistry.</h3><p class="bento-description">Explore compounds from plants.</p><span class="bento-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a><a class="bento-card bento-biomedical" data-route="about" href="https://theaclab.in.th/en/about/?stage=preclinical&amp;node=activity#method-network" data-route-path="about/index.html?stage=preclinical&amp;node=activity#method-network" aria-label="Biomedical research. — From activity to mechanisms."><img src="assets/bento-microscopy.jpg" alt="Illustrative cellular microscopy image" style="object-position: 50% 42%;" class="bento-card-image" loading="lazy" decoding="async"><span class="bento-kicker">03 / Biological activity</span><h3>Biomedical
+research.</h3><p class="bento-description">From activity to mechanisms.</p><span class="bento-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a></div>
+        </div>
+      </section>
+
+      <section class="news-section" id="news" aria-labelledby="news-title">
+        <div class="wrap">
+          <div class="section-top reveal">
+            <div>
+              <p class="eyebrow" data-i18n="newsEyebrow">Inside the lab</p>
+              <h2 class="display section-title" id="news-title" data-i18n="newsTitle">News &amp; updates.</h2>
+              <p class="news-lede" data-i18n="newsLede">Research funding, lab milestones and new stories from our research community.</p>
+            </div>
+            <div class="news-actions">
+              <a class="text-link" data-route="blog" href="https://theaclab.in.th/en/lab-blog/"><span data-i18n="allNews">Read Lab Blog</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+              <div class="news-controls" id="news-controls" role="group" data-i18n-aria="newsControls" hidden="" aria-label="Announcement controls">
+                <button type="button" id="news-prev" aria-controls="news-grid" data-i18n-aria="previousNews" aria-label="Previous announcement"><svg aria-hidden="true"><use href="#left"></use></svg></button>
+                <button type="button" id="news-next" aria-controls="news-grid" data-i18n-aria="nextNews" aria-label="Next announcement"><svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+                <button type="button" id="news-pause" aria-controls="news-grid" aria-pressed="false" aria-label="Pause announcements"><svg aria-hidden="true"><use href="#pause"></use></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="news-grid reveal" id="news-grid" tabindex="0" role="region" data-i18n-aria="newsRail" aria-label="News and announcements"><article class="news-card"><a href="https://theaclab.in.th/en/research-funding/?year=2026"><span class="news-image-wrap"><img src="assets/laboratory.jpg" alt="" style="object-position: center;" class="news-image" loading="lazy" decoding="async"></span><div class="news-body"><div class="news-meta"><span class="news-kind">Research funding</span><span class="sample-label">Sample</span><span>2026</span></div><h3>Biodiversity Research Grant</h3><p class="news-summary">Plant genomes for conservation</p><span class="news-read">Read story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></div></a></article><article class="news-card"><a href="https://theaclab.in.th/en/awards/?year=2024"><span class="news-image-wrap"><img src="assets/discovery.jpg" alt="" style="object-position: center;" class="news-image" loading="lazy" decoding="async"></span><div class="news-body"><div class="news-meta"><span class="news-kind">Lab recognition</span><span>2024</span></div><h3>Khon Kaen University Honour for Academic Achievement at the 60 Years Celebration</h3><p class="news-summary">Recognition for building academic output during the 60-year celebration of Khon Kaen University.</p><span class="news-read">Read story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></div></a></article><article class="news-card"><a href="https://theaclab.in.th/en/lab-blog/?post=from-leaf-to-plastome"><span class="news-image-wrap"><img src="assets/bento-botanical.jpg" alt="" style="object-position: center center;" class="news-image" loading="lazy" decoding="async"></span><div class="news-body"><div class="news-meta"><span class="news-kind">Lab Blog</span><span class="sample-label">Sample</span></div><h3>From a leaf to a genome map</h3><p class="news-summary">Follow a plant sample from collection records to a chloroplast genome assembly and sequence comparison.</p><span class="news-read">Read story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></div></a></article><article class="news-card"><a href="https://theaclab.in.th/en/lab-blog/?post=plant-extracts-and-questions"><span class="news-image-wrap"><img src="assets/bento-chemistry.jpg" alt="" style="object-position: center center;" class="news-image" loading="lazy" decoding="async"></span><div class="news-body"><div class="news-meta"><span class="news-kind">Lab Blog</span><span class="sample-label">Sample</span></div><h3>What can a plant extract tell us?</h3><p class="news-summary">Ask separately what an extract contains and what it does in a biological assay, then connect the evidence.</p><span class="news-read">Read story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></div></a></article><article class="news-card"><a href="https://theaclab.in.th/en/lab-blog/?post=barcode-reference-library"><span class="news-image-wrap"><img src="assets/leaves.jpg" alt="" style="object-position: center center;" class="news-image" loading="lazy" decoding="async"></span><div class="news-body"><div class="news-meta"><span class="news-kind">Lab Blog</span><span class="sample-label">Sample</span></div><h3>What does a DNA barcode match against?</h3><p class="news-summary">Reference libraries connect DNA sequences to identified specimens. Their coverage and quality shape what a match can tell us.</p><span class="news-read">Read story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></div></a></article><article class="news-card"><a href="https://theaclab.in.th/en/lab-blog/?post=a-lab-notebook-that-travels"><span class="news-image-wrap"><img src="assets/fieldwork.jpg" alt="" style="object-position: center center;" class="news-image" loading="lazy" decoding="async"></span><div class="news-body"><div class="news-meta"><span class="news-kind">Lab Blog</span><span class="sample-label">Sample</span></div><h3>A lab notebook you can return to</h3><p class="news-summary">Record sample IDs, experimental conditions, and changes to the protocol so another person can follow your work.</p><span class="news-read">Read story<svg aria-hidden="true"><use href="#arrow"></use></svg></span></div></a></article></div>
+        </div>
+      </section>
+
+      <section class="find-us" id="find-us" aria-labelledby="find-title">
+        <div class="wrap contact-grid reveal">
+          <div>
+            <p class="eyebrow" data-i18n="contactEyebrow">Good things start with a conversation</p>
+            <h2 class="contact-title" id="find-title" lang="en"><span data-aclab-text="text-021">Come and</span><em data-aclab-text="text-022">find us.</em></h2>
+            <p class="contact-invitation" data-i18n="contactInvitation">A question, an idea, or a shared curiosity. We'd love to hear from you.</p>
+            <a class="contact-email" id="contact-email" href="mailto:raccha@kku.ac.th"><span data-aclab-text="text-023">raccha@kku.ac.th</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+            <a class="text-link contact-page-link" data-route="contact" href="https://theaclab.in.th/en/contact/"><span data-i18n="contactPage">Contact &amp; visit details</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+          </div>
+          <div>
+            <p class="location-top"><svg aria-hidden="true"><use href="#pin"></use></svg><span data-i18n="locationLabel">Find us on campus</span></p>
+            <address class="contact-address" id="contact-address"><b>The AC Lab · Faculty of Science</b><br>Room 3124, 1st Floor, SC.03 Building<br>Khon Kaen University<br>Khon Kaen 40002, Thailand</address>
+            <div class="map-box">
+              <iframe id="campus-map" title="Faculty of Science, Khon Kaen University" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen="" src="https://maps.google.com/maps?q=Faculty%20of%20Science%2C%20Khon%20Kaen%20University&amp;z=16&amp;output=embed"></iframe>
+              <a class="map-overlay" id="map-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Faculty+of+Science+Khon+Kaen+University"><span data-i18n="directions">Get directions</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner"><strong data-aclab-text="text-024">The AC Lab</strong><span>© <span id="year">2026</span> <span class="aclab-edit-run" data-aclab-text="text-025">The AC Lab · KhonKaen University</span></span><button type="button" id="back-welcome"><svg aria-hidden="true"><use href="#globe"></use></svg><span data-i18n="backWelcome">Back to welcome</span></button></div>
+    <p class="seo-brand-note">The AC Lab (TheACLab) · Khon Kaen University</p></footer>
+  </div>
+
+  <dialog class="mobile-dialog" id="mobile-menu" aria-labelledby="mobile-title">
+    <button class="dialog-close" type="button" data-close="mobile-menu" data-i18n-aria="closeMenu" aria-label="Close navigation"><svg aria-hidden="true"><use href="#close"></use></svg></button>
+    <div class="wordmark aclab-brand"><img class="aclab-logo" src="assets/aclab-logo-256.png" alt="" width="46" height="46"><span class="aclab-brand-copy"><strong id="mobile-title" data-aclab-text="text-026">The AC Lab</strong><small data-aclab-text="text-027">KhonKaen University</small></span></div>
+    <nav class="mobile-links" id="mobile-links" aria-label="Main navigation"><a class="nav-link" data-route="about" href="https://theaclab.in.th/en/about/">About</a><a class="nav-link" data-route="team" href="https://theaclab.in.th/en/team/">The Team</a><a class="nav-link" data-route="publication" href="https://theaclab.in.th/en/publications/">Publication</a><a class="nav-link" data-route="blog" href="https://theaclab.in.th/en/lab-blog/">Lab Blog</a><details class="mobile-reward"><summary>Honer<svg aria-hidden="true"><use href="#chevron"></use></svg></summary><div class="reward-items"><a data-route="funding" href="https://theaclab.in.th/en/research-funding/">Research Funding</a><a data-route="awards" href="https://theaclab.in.th/en/awards/">Awards</a><a data-route="patents" href="https://theaclab.in.th/en/patents/">Patents &amp; Petty Patents</a></div></details><a class="nav-link" data-route="product" href="product/index.html?lang=en">Product</a><a class="nav-link" data-route="alumni" href="alumni/index.html?lang=en">Alumni</a><a class="nav-link" data-route="contact" href="https://theaclab.in.th/en/contact/">Contact</a></nav>
+    <div class="locale-switch" aria-label="Language" data-aclab-aria-label="text-028"><button type="button" data-language="th" lang="th" aria-pressed="false" data-aclab-text="text-029">ภาษาไทย</button><span aria-hidden="true"></span><button type="button" data-language="en" lang="en" aria-pressed="true" data-aclab-text="text-030">English</button></div>
+  </dialog>
+  <dialog class="pending-dialog" id="pending-page" aria-labelledby="pending-title" aria-describedby="pending-body">
+    <button class="dialog-close" type="button" data-close="pending-page" data-i18n-aria="close" aria-label="Close"><svg aria-hidden="true"><use href="#close"></use></svg></button>
+    <p class="eyebrow" data-i18n="comingSoon">Coming soon</p>
+    <h2 class="display" id="pending-title">About</h2>
+    <p id="pending-body" data-i18n="pendingBody">We're preparing this page. Please visit again soon, or contact us to find out more.</p>
+    <a href="mailto:raccha@kku.ac.th" class="text-link" id="pending-email"><span data-i18n="emailUs">Email the lab</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </dialog>
+  <noscript><div class="noscript">Please enable JavaScript to choose your language and explore the website. / กรุณาเปิด JavaScript เพื่อเลือกภาษาและเข้าเว็บไซต์ <a href="mailto:raccha@kku.ac.th">raccha@kku.ac.th</a></div></noscript>
+
+  <!-- Images may be data URIs, local paths, or https URLs. Only enable routes after adding the corresponding subweb. -->
+  <script id="site-config" type="application/json">{"slideInterval":6500,"media":{"laboratory":"assets/laboratory.jpg","discovery":"assets/discovery.jpg","leaves":"assets/leaves.jpg","fieldwork":"assets/fieldwork.jpg","botanical":"assets/bento-botanical.jpg","chemistry":"assets/bento-chemistry.jpg","microscopy":"assets/bento-microscopy.jpg"},"introSlides":[{"image":"fieldwork","position":"50% 50%"},{"image":"discovery","position":"58% 50%"},{"image":"leaves","position":"50% 55%"}],"heroSlides":[{"alt":{"en":"A pipette above a tray of laboratory tubes","th":"ภาพประกอบปิเปตและหลอดทดลอง"},"image":"discovery","title":{"en":"Reading nature.\nDiscovering more.","th":"อ่านรหัสธรรมชาติ\nค้นพบความเป็นไปได้"},"eyebrow":{"en":"The AC Lab · Plant science & beyond","th":"The AC Lab · จากพืชสู่ความรู้ใหม่"},"position":"60% 50%","description":{"en":"Exploring the connections between plant genomes, natural compounds and biomedical research.","th":"เชื่อมโยงจีโนมพืช สารจากธรรมชาติ และงานวิจัยชีวการแพทย์ เพื่อสร้างความรู้และต่อยอดการค้นพบ"}},{"alt":{"en":"Green leaves on a young plant","th":"ภาพประกอบใบสีเขียวของต้นพืช"},"image":"leaves","title":{"en":"Small questions.\nNew possibilities.","th":"จากคำถามเล็ก ๆ\nสู่การค้นพบใหม่"},"eyebrow":{"en":"Curiosity, rooted in nature","th":"ความใคร่รู้ เริ่มต้นที่ธรรมชาติ"},"position":"65% 50%","description":{"en":"From the diversity of plants to the molecules they make, there is always more to understand.","th":"จากความหลากหลายของพืช สู่สารที่พืชสร้างขึ้น ธรรมชาติยังมีเรื่องราวให้เราศึกษาอีกมาก"}},{"alt":{"en":"An illustrative laboratory workspace","th":"ภาพประกอบพื้นที่ทำงานในห้องปฏิบัติการ"},"image":"laboratory","title":{"en":"Connected science.\nShared discovery.","th":"เชื่อมโยงความรู้\nร่วมสร้างการค้นพบ"},"eyebrow":{"en":"Genomics · Phytochemistry · Biomedicine","th":"จีโนมิกส์ · พฤกษเคมี · ชีวการแพทย์"},"position":"62% 50%","description":{"en":"Bringing different perspectives together at Khon Kaen University.","th":"พื้นที่แห่งการเชื่อมโยงแนวคิดและศาสตร์ต่าง ๆ ณ มหาวิทยาลัยขอนแก่น"}}],"routes":{"blog":{"url":"blog/index.html","label":{"en":"Lab Blog","th":"บล็อกแล็บ"},"enabled":true},"news":{"url":"news/index.html","label":{"en":"News","th":"ข่าวสาร"},"enabled":false},"team":{"url":"team/index.html","label":{"en":"The Team","th":"ทีมวิจัย"},"enabled":true},"about":{"url":"about/index.html","label":{"en":"About","th":"เกี่ยวกับเรา"},"enabled":true},"alumni":{"url":"alumni/index.html","label":{"en":"Alumni","th":"ศิษย์เก่า"},"enabled":false},"awards":{"url":"reward/awards/index.html","label":{"en":"Awards","th":"รางวัล"},"enabled":true},"reward":{"url":"reward/index.html","label":{"en":"Honer","th":"เกียรติประวัติ"},"enabled":false},"contact":{"url":"contact/index.html","label":{"en":"Contact","th":"ติดต่อ"},"enabled":true},"funding":{"url":"reward/funding/index.html","label":{"en":"Research Funding","th":"ทุนวิจัย"},"enabled":true},"patents":{"url":"reward/patents/index.html","label":{"en":"Patents & Petty Patents","th":"สิทธิบัตรและอนุสิทธิบัตร"},"enabled":true},"product":{"url":"portfolio/index.html","label":{"en":"Product","th":"ผลิตภัณฑ์"},"enabled":true},"publication":{"url":"publication/index.html","label":{"en":"Publication","th":"ผลงานตีพิมพ์"},"enabled":true}},"news":[{"id":"from-field-to-genome","url":"","date":"","image":"fieldwork","title":{"en":"From a leaf in the field to a genome in the lab","th":"จากใบไม้ในธรรมชาติ สู่จีโนมในห้องปฏิบัติการ"},"sample":true,"summary":{"en":"An introduction to the questions connecting biodiversity, chloroplast genomes and plant research.","th":"รู้จักคำถามที่เชื่อมโยงความหลากหลายทางชีวภาพ จีโนมคลอโรพลาสต์ และการศึกษาพืช"},"category":{"en":"Research perspective","th":"มุมมองงานวิจัย"},"position":"50% 45%"},{"id":"plant-compounds","url":"","date":"","image":"discovery","title":{"en":"Exploring the chemistry of plants","th":"สำรวจสารจากพืชและเรื่องราวของพฤกษเคมี"},"sample":true,"summary":{"en":"A closer look at phytochemistry.","th":"รู้จักงานวิจัยด้านพฤกษเคมี"},"category":{"en":"Inside our science","th":"รู้จักศาสตร์ของเรา"},"position":"60% 50%"},{"id":"connected-research","url":"","date":"","image":"laboratory","title":{"en":"Where research questions come together","th":"เมื่อคำถามจากต่างศาสตร์เชื่อมโยงกัน"},"sample":true,"summary":{"en":"Connecting genomics and biomedical research.","th":"เชื่อมโยงจีโนมิกส์และชีวการแพทย์"},"category":{"en":"Lab perspectives","th":"เรื่องราวจากแล็บ"},"position":"55% 50%"}],"contact":{"email":"raccha@kku.ac.th","address":{"en":"The AC Lab · Faculty of Science\nRoom 3124, 1st Floor, SC.03 Building\nKhon Kaen University\nKhon Kaen 40002, Thailand","th":"The AC Lab · คณะวิทยาศาสตร์\nห้อง 3124 ชั้น 1 อาคาร SC.03\nมหาวิทยาลัยขอนแก่น\nจังหวัดขอนแก่น 40002 ประเทศไทย"},"mapLink":"https://www.google.com/maps/search/?api=1&query=Faculty+of+Science+Khon+Kaen+University","mapEmbed":"https://maps.google.com/maps?q=Faculty%20of%20Science%2C%20Khon%20Kaen%20University&z=16&output=embed"},"bento":[{"cta":{"en":"Discover our story","th":"สำรวจเรื่องราวของเรา"},"kind":"lab","image":"botanical","route":"about","title":{"en":"The AC Lab,\nup close.","th":"รู้จักแล็บ\nให้มากขึ้น"},"kicker":{"en":"About the lab","th":"เกี่ยวกับเรา"},"imageAlt":{"en":"Illustrative green plant canopy","th":"ภาพประกอบใบพืชสีเขียวในธรรมชาติ"},"position":"50% 46%","description":{"en":"Meet the lab and the questions connecting plants, molecules and discovery.","th":"รู้จักแล็บ แนววิจัย และวิธีที่เราเชื่อมโยงการค้นพบ"}},{"kind":"methods","path":"about/index.html#method-network","route":"about","title":{"en":"Explore the\nmethods.","th":"เครือข่าย\nวิธีวิจัย"},"kicker":{"en":"How we work","th":"วิธีที่เราศึกษา"},"description":{"en":"4 connected research stages.","th":"4 ช่วงวิจัยที่เชื่อมโยงกัน"}},{"kind":"genomics","path":"about/index.html?stage=systematics&node=genomics#method-network","image":"leaves","route":"about","title":{"en":"Plant\ngenomics.","th":"จีโนมิกส์พืช"},"kicker":{"en":"01 / Plant identity","th":"01 / เอกลักษณ์พืช"},"imageAlt":{"en":"Illustrative young green plant","th":"ภาพประกอบต้นพืชสีเขียว"},"position":"65% 40%","description":{"en":"Genomes, markers & relationships.","th":"จีโนม เครื่องหมาย และความสัมพันธ์"}},{"kind":"chemistry","path":"about/index.html?stage=systematics&node=chemistry#method-network","image":"chemistry","route":"about","title":{"en":"Plant\nchemistry.","th":"พฤกษเคมี"},"kicker":{"en":"02 / Natural compounds","th":"02 / สารจากธรรมชาติ"},"imageAlt":{"en":"Illustrative laboratory glassware and solutions","th":"ภาพประกอบเครื่องแก้วและสารละลายในการทดลอง"},"position":"50% 65%","description":{"en":"Explore compounds from plants.","th":"สำรวจสารประกอบจากพืช"}},{"kind":"biomedical","path":"about/index.html?stage=preclinical&node=activity#method-network","image":"microscopy","route":"about","title":{"en":"Biomedical\nresearch.","th":"ชีวการแพทย์"},"kicker":{"en":"03 / Biological activity","th":"03 / ฤทธิ์ทางชีวภาพ"},"imageAlt":{"en":"Illustrative cellular microscopy image","th":"ภาพประกอบเซลล์จากกล้องจุลทรรศน์"},"position":"50% 42%","description":{"en":"From activity to mechanisms.","th":"จากฤทธิ์สู่กลไกการทำงาน"}}],"updates":[{"route":"funding","params":{"year":2026},"image":"laboratory","year":2026,"sample":true,"title":{"en":"Biodiversity Research Grant","th":"ทุนวิจัยด้านความหลากหลายทางชีวภาพ"},"summary":{"en":"Plant genomes for conservation","th":"จีโนมพืชเพื่อการอนุรักษ์"}},{"route":"awards","params":{"year":2024},"image":"discovery","year":2024,"sample":false,"title":{"en":"Khon Kaen University Honour for Academic Achievement at the 60 Years Celebration","th":"รางวัลเชิดชูเกียรติบุคลากร ด้านสร้างผลงานวิชาการ ในงาน 60 ปี แห่งการสร้างสรรค์และพัฒนาเพื่อสังคม"},"summary":{"en":"Recognition for building academic output during the 60-year celebration of Khon Kaen University.","th":"รางวัลเชิดชูเกียรติบุคลากร ด้านสร้างผลงานวิชาการ ในงาน 60 ปี แห่งการสร้างสรรค์และพัฒนาเพื่อสังคม"}},{"route":"blog","params":{"post":"from-leaf-to-plastome"},"image":"assets/bento-botanical.jpg","position":"center center","date":"","sample":true,"title":{"th":"จากใบไม้สู่แผนที่จีโนม","en":"From a leaf to a genome map"},"summary":{"th":"ติดตามเส้นทางของตัวอย่างพืช ตั้งแต่การบันทึกแหล่งเก็บ สู่การประกอบจีโนมคลอโรพลาสต์และเปรียบเทียบลำดับดีเอ็นเอ","en":"Follow a plant sample from collection records to a chloroplast genome assembly and sequence comparison."}},{"route":"blog","params":{"post":"plant-extracts-and-questions"},"image":"assets/bento-chemistry.jpg","position":"center center","date":"","sample":true,"title":{"th":"สารสกัดจากพืชบอกอะไรเราได้บ้าง","en":"What can a plant extract tell us?"},"summary":{"th":"แยกคำถามเรื่ององค์ประกอบทางเคมีออกจากคำถามเรื่องฤทธิ์ทางชีวภาพ แล้วค่อยเชื่อมผลจากทั้งสองการทดลอง","en":"Ask separately what an extract contains and what it does in a biological assay, then connect the evidence."}},{"route":"blog","params":{"post":"barcode-reference-library"},"image":"assets/leaves.jpg","position":"center center","date":"","sample":true,"title":{"th":"ดีเอ็นเอบาร์โค้ดต้องเทียบกับอะไร","en":"What does a DNA barcode match against?"},"summary":{"th":"ฐานข้อมูลอ้างอิงเชื่อมลำดับดีเอ็นเอกับตัวอย่างที่ระบุชนิดไว้ คุณภาพของข้อมูลนั้นกำหนดว่าเราตีความผลได้ไกลแค่ไหน","en":"Reference libraries connect DNA sequences to identified specimens. Their coverage and quality shape what a match can tell us."}},{"route":"blog","params":{"post":"a-lab-notebook-that-travels"},"image":"assets/fieldwork.jpg","position":"center center","date":"","sample":true,"title":{"th":"บันทึกงานแล็บให้กลับมาทำซ้ำได้","en":"A lab notebook you can return to"},"summary":{"th":"เริ่มจากรหัสตัวอย่าง เงื่อนไขที่ใช้ และเหตุผลที่ปรับวิธี เพื่อให้คนอื่นตามรอยการทดลองได้","en":"Record sample IDs, experimental conditions, and changes to the protocol so another person can follow your work."}}]}</script>
+  <script>
+  (async () => {
+    'use strict';
+    const aclabEditor = window.ACLabEditor;
+    if (aclabEditor) await aclabEditor.ready;
+    const aclabCopy = (key, fallback, localeFirst) => aclabEditor?.copy(key, fallback, localeFirst) ?? fallback;
+
+    const $ = (selector,root=document) => root.querySelector(selector);
+    const $$ = (selector,root=document) => Array.from(root.querySelectorAll(selector));
+    const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
+    const config = JSON.parse($('#site-config').textContent);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const params = new URLSearchParams(location.search);
+if(window.ACLabSEOContext?.lang&&!window.ACLabSEOContext.root&&!params.has('lang')) params.set('lang',window.ACLabSEOContext.lang);
+if(window.ACLabSEOContext?.static&&!window.ACLabSEOContext.root&&!params.has('view')) params.set('view','main');
+    let language = ['en','th'].includes(params.get('lang')) ? params.get('lang') : 'en';
+    let mainVisible = false;
+    let carousels = [];
+    let pendingLabel = null;
+    const mainSite = $('#main-site');
+    const mainHeader = $('.site-header', mainSite);
+    const newsGrid = $('#news-grid');
+    const newsPause = $('#news-pause');
+    let newsPaused = reducedMotion.matches;
+    let newsVisible = !('IntersectionObserver' in window);
+    let newsHovered = false;
+    let newsTimer;
+    const i18n = aclabCopy('i18n', {
+      en: {
+        skip:'Skip to content', openMenu:'Open navigation', closeMenu:'Close navigation', close:'Close',
+        researchHighlights:'Research highlights', heroContext:'Plant genomics · Phytochemistry · Biomedicine',
+        scroll:'Scroll to discover', scrollDown:'Scroll to discover the lab', introEyebrow:'Rooted in curiosity',
+        introLine1:'From understanding nature', introLine2:'to exploring possibilities.',
+        introBody:'At The AC Lab, we connect plant genomics, phytochemistry and biomedical research. Our work begins with a simple question: what can we learn from the plants around us?',
+        aboutLink:'A closer look at our lab', researchLabel:'Our research, connected',bentoLabel:'Explore The AC Lab and its research',
+        field1:'Plant genomics',field2:'Phytochemistry',field3:'Biomedical research',meetTeam:'Meet our team',
+        newsEyebrow:'Inside the lab', newsTitle:'News & updates.', allNews:'Read Lab Blog',
+        newsLede:'Research funding, lab milestones and new stories from our research community.',
+        readStory:'Read story', sample:'Sample', newsFunding:'Latest research funding', newsSampleFunding:'Research funding',
+        newsAward:'Lab recognition', newsBlog:'Lab Blog', newsRail:'News and announcements', newsControls:'Announcement controls',
+        previousNews:'Previous announcement', nextNews:'Next announcement', pauseNews:'Pause announcements', playNews:'Play announcements',
+        contactPage:'Contact & visit details',
+        contactEyebrow:'Good things start with a conversation',contactInvitation:"A question, an idea, or a shared curiosity. We'd love to hear from you.",
+        locationLabel:'Find us on campus',directions:'Get directions',backWelcome:'Back to welcome',
+        comingSoon:'Coming soon',pendingBody:"We're preparing this page. Please visit again soon, or contact us to find out more.",
+        emailUs:'Email the lab',previous:'Previous slide',next:'Next slide',pause:'Pause slideshow',play:'Play slideshow',slide:'Go to slide',explore:'Explore our research'
+      },
+      th: {
+        skip:'ข้ามไปยังเนื้อหา',openMenu:'เปิดเมนู',closeMenu:'ปิดเมนู',close:'ปิด',
+        researchHighlights:'ไฮไลต์งานวิจัย',heroContext:'จีโนมิกส์พืช · พฤกษเคมี · ชีวการแพทย์',
+        scroll:'เลื่อนลงเพื่อรู้จักเรา',scrollDown:'เลื่อนลงเพื่อรู้จักห้องปฏิบัติการ',introEyebrow:'เริ่มต้นจากความใคร่รู้',
+        introLine1:'เข้าใจธรรมชาติ',introLine2:'ค้นพบความเป็นไปได้ใหม่',
+        introBody:'The AC Lab เชื่อมโยงงานวิจัยด้านจีโนมิกส์พืช พฤกษเคมี และชีวการแพทย์ ณ มหาวิทยาลัยขอนแก่น เราเริ่มต้นจากคำถามง่าย ๆ ว่า พืชรอบตัวจะช่วยให้เราค้นพบอะไรได้บ้าง',
+        aboutLink:'รู้จักห้องปฏิบัติการของเรา',researchLabel:'เชื่อมโยงศาสตร์ สร้างความรู้',bentoLabel:'สำรวจ The AC Lab และแนววิจัย',
+        field1:'จีโนมิกส์พืช',field2:'พฤกษเคมี',field3:'งานวิจัยชีวการแพทย์',meetTeam:'รู้จักทีมวิจัย',
+        newsEyebrow:'เรื่องราวจากห้องปฏิบัติการ', newsTitle:'ข่าวสารจากแล็บ', allNews:'อ่าน Lab Blog',
+        newsLede:'ติดตามทุนวิจัย ความสำเร็จของทีม และบทความจากสมาชิก The AC Lab',
+        readStory:'อ่านรายละเอียด', sample:'ตัวอย่าง', newsFunding:'ทุนวิจัยล่าสุด', newsSampleFunding:'ทุนวิจัย',
+        newsAward:'รางวัลของแล็บ', newsBlog:'Lab Blog', newsRail:'ข่าวสารและประกาศ', newsControls:'ตัวควบคุมการ์ดข่าว',
+        previousNews:'ข่าวก่อนหน้า', nextNews:'ข่าวถัดไป', pauseNews:'หยุดเลื่อนข่าวอัตโนมัติ', playNews:'เล่นข่าวอัตโนมัติ',
+        contactPage:'ช่องทางติดต่อและการเดินทาง',
+        contactEyebrow:'เริ่มต้นบทสนทนา สร้างโอกาสใหม่',contactInvitation:'ไม่ว่าจะเป็นคำถาม แนวคิด หรือความสนใจร่วมกัน เรายินดีพูดคุยกับคุณ',
+        locationLabel:'พบเราได้ที่มหาวิทยาลัย',directions:'ดูเส้นทาง',backWelcome:'กลับหน้าต้อนรับ',
+        comingSoon:'พบกันเร็ว ๆ นี้',pendingBody:'เรากำลังเตรียมเนื้อหาสำหรับหน้านี้ ระหว่างนี้สามารถติดต่อห้องปฏิบัติการเพื่อสอบถามเพิ่มเติมได้',
+        emailUs:'ส่งอีเมลถึงห้องปฏิบัติการ',previous:'ภาพก่อนหน้า',next:'ภาพถัดไป',pause:'หยุดการเลื่อนภาพ',play:'เล่นภาพอัตโนมัติ',slide:'ไปยังภาพที่',explore:'สำรวจงานวิจัยของเรา'
+      }
+    }, true);
+    const t = key => i18n[language][key] || key;
+    const local = value => typeof value === 'string' ? value : value?.[language] || value?.en || '';
+    function safeURL(value,allowData=false) {
+      if(typeof value !== 'string' || !value.trim()) return '';
+      try {
+        const u = new URL(value,document.baseURI);
+        if(['http:','https:','file:'].includes(u.protocol)) return value;
+        if(allowData && /^data:image\/(jpeg|png|webp|gif|avif);base64,/i.test(value)) return value;
+      } catch (_) {}
+      return '';
+    }
+    function imageSource(key) { return safeURL(config.media?.[key] || key,true); }
+    function languageURL(path,extra={}) {
+      const raw = safeURL(path);
+      if(!raw) return '#';
+      const split = raw.split('#');
+      const q = split[0].indexOf('?');
+      const base = q < 0 ? split[0] : split[0].slice(0,q);
+      const query = new URLSearchParams(q < 0 ? '' : split[0].slice(q+1));
+      Object.entries(extra).forEach(([key,value])=>query.set(key,value));
+      query.set('lang',language);
+      return base+'?'+query.toString()+(split.length>1?'#'+split.slice(1).join('#'):'');
+    }
+    function node(tag,className,text) {
+      const el = document.createElement(tag);
+      if(className) el.className = className;
+      if(text !== undefined) el.textContent = text;
+      return el;
+    }
+    function routeLink(key,className,label) {
+      const a = node('a',className,label);
+      a.dataset.route = key;
+      a.href = languageURL(config.routes[key]?.url || '#');
+      return a;
+    }
+    const mainNav = ['about','team','publication','blog','reward','product','alumni','contact'];
+    const rewardNav = ['funding', 'awards', 'patents'];
+    function renderNavigation() {
+      $('#desktop-nav').replaceChildren();
+      $('#mobile-links').replaceChildren();
+      mainNav.forEach(key => {
+        const route = config.routes[key];
+        if(key !== 'reward') {
+          $('#desktop-nav').append(routeLink(key,'nav-link',local(route.label)));
+          $('#mobile-links').append(routeLink(key,'nav-link',local(route.label)));
+          return;
+        }
+        const group = node('div','reward-nav');
+        const toggle = node('button','reward-toggle',local(route.label));
+        toggle.type = 'button'; toggle.id = 'reward-toggle';
+        toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-controls','reward-menu');
+        toggle.insertAdjacentHTML('beforeend',icon('chevron'));
+        const panel = node('div','reward-menu'); panel.id = 'reward-menu'; panel.hidden = true;
+        rewardNav.forEach(item => panel.append(routeLink(item,'',local(config.routes[item].label))));
+        group.append(toggle,panel); $('#desktop-nav').append(group);
+        toggle.addEventListener('click',() => {
+          const open = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded',String(open)); panel.hidden = !open;
+          if(open) panel.querySelector('a')?.focus();
+        });
+        const mobile = node('details','mobile-reward');
+        const summary = node('summary','',local(route.label)); summary.insertAdjacentHTML('beforeend',icon('chevron'));
+        const items = node('div','reward-items');
+        rewardNav.forEach(item => items.append(routeLink(item,'',local(config.routes[item].label))));
+        mobile.append(summary,items); $('#mobile-links').append(mobile);
+      });
+    }
+    function closeReward(returnFocus=false) {
+      const b = $('#reward-toggle'); if(!b) return;
+      const wasOpen = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded','false'); $('#reward-menu').hidden = true;
+      if(returnFocus && wasOpen) b.focus();
+    }
+    function makeImage(key,alt,priority=false,position='50% 50%') {
+      const img = node('img'); img.src = imageSource(key); img.alt = alt || '';
+      img.style.objectPosition = position; img.decoding = 'async';
+      if(priority) img.fetchPriority = 'high'; else img.loading = 'lazy';
+      img.addEventListener('error',() => { img.style.opacity='0'; },{once:true});
+      return img;
+    }
+    function renderSlides() {
+      $('#welcome-media').replaceChildren(); $('#hero-slides').replaceChildren();
+      config.introSlides.forEach((s,i) => {
+        const img = makeImage(s.image,'',i===0,s.position); img.loading = 'eager';
+        if(i===0) img.classList.add('is-active'); $('#welcome-media').append(img);
+      });
+      config.heroSlides.forEach((s,i) => {
+        const article = node('article','hero-slide'+(i===0?' is-active':''));
+        article.setAttribute('aria-roledescription','slide');
+        article.setAttribute('aria-label',`${i+1} / ${config.heroSlides.length}`);
+        article.setAttribute('aria-hidden',String(i!==0)); article.inert = i!==0;
+        const image = makeImage(s.image,local(s.alt),i===0,s.position); image.className='hero-image'; image.loading='eager';
+        const content = node('div','hero-content wrap');
+        content.append(node('p','eyebrow',local(s.eyebrow)));
+        const title = node('h1','display hero-title'); title.tabIndex=-1;
+        local(s.title).split('\n').forEach(line => title.append(node('span','',line)));
+        const a = routeLink('about','text-link'); a.append(node('span','',t('explore'))); a.insertAdjacentHTML('beforeend',icon('arrow'));
+        content.append(title,node('p','hero-desc',local(s.description)),a);
+        article.append(image,content); $('#hero-slides').append(article);
+      });
+    }
+    class Carousel {
+      constructor(name,slides) {
+        this.name=name; this.slides=slides; this.root=$(`[data-carousel="${name}"]`);
+        this.index=0; this.paused=reducedMotion.matches; this.hover=false; this.touching=false; this.timer=null;
+        this.controls=$(`[data-controls="${name}"]`); this.controls.replaceChildren();
+        this.number=node('span','slide-number'); this.controls.append(this.number);
+        this.dots=node('div','carousel-dots'); this.controls.append(this.dots);
+        slides.forEach((_,i) => {
+          const dot=node('button','carousel-dot'); dot.type='button'; dot.setAttribute('aria-label',`${t('slide')} ${i+1}`);
+          dot.addEventListener('click',() => this.show(i)); this.dots.append(dot);
+        });
+        const arrows=node('div','carousel-arrows');
+        [-1,1].forEach(direction => {
+          const b=node('button','circle-button'); b.type='button'; b.setAttribute('aria-label',t(direction<0?'previous':'next'));
+          b.innerHTML=icon(direction<0?'left':'arrow'); b.addEventListener('click',() => this.show(this.index+direction)); arrows.append(b);
+        }); this.controls.append(arrows);
+        this.pause=node('button','pause-button'); this.pause.type='button';
+        this.pause.addEventListener('click',() => {this.paused=!this.paused;this.paintPause();this.schedule();});
+        this.controls.append(this.pause); this.paintPause(); this.show(0);
+        this.onEnter=() => {this.hover=true;this.schedule();}; this.onLeave=() => {this.hover=false;this.schedule();};
+        this.onFocus=() => this.schedule();
+        this.onBlur=() => setTimeout(() => this.schedule(),0);
+        this.onKey=e => {
+          if(e.target.closest('a') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+          e.preventDefault();this.show(this.index+(e.key==='ArrowRight'?1:-1));
+        };
+        this.onTouchStart=e => {this.startX=e.changedTouches[0].clientX;this.startY=e.changedTouches[0].clientY;this.touching=true;this.schedule();};
+        this.onTouchEnd=e => {
+          const dx=e.changedTouches[0].clientX-this.startX,dy=e.changedTouches[0].clientY-this.startY;
+          this.touching=false;if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5)this.show(this.index+(dx<0?1:-1));else this.schedule();
+        };
+        this.root.addEventListener('pointerenter',this.onEnter); this.root.addEventListener('pointerleave',this.onLeave);
+        this.root.addEventListener('focusin',this.onFocus); this.root.addEventListener('focusout',this.onBlur);
+        this.root.addEventListener('keydown',this.onKey);
+        this.root.addEventListener('touchstart',this.onTouchStart,{passive:true}); this.root.addEventListener('touchend',this.onTouchEnd,{passive:true});
+      }
+      paintPause() { this.pause.innerHTML=icon(this.paused?'play':'pause');this.pause.setAttribute('aria-label',t(this.paused?'play':'pause'));this.pause.setAttribute('aria-pressed',String(this.paused)); }
+      show(index) {
+        if(!this.slides.length) return;
+        this.index=(index+this.slides.length)%this.slides.length;
+        this.slides.forEach((slide,i) => {
+          slide.classList.toggle('is-active',i===this.index);
+          if(this.name==='hero'){slide.setAttribute('aria-hidden',String(i!==this.index));slide.inert=i!==this.index;}
+        });
+        this.number.replaceChildren(document.createTextNode(String(this.index+1).padStart(2,'0')+' '));
+        this.number.append(node('span','total','/ '+String(this.slides.length).padStart(2,'0')));
+        $$('.carousel-dot',this.dots).forEach((dot,i) => dot.setAttribute('aria-pressed',String(i===this.index)));
+        this.schedule();
+      }
+      schedule() {
+        clearTimeout(this.timer);
+        const visible=this.name==='hero'?mainVisible:!mainVisible;
+        const focused=this.root.contains(document.activeElement);
+        if(this.paused || this.hover || this.touching || focused || document.hidden || !visible || this.slides.length<2) return;
+        this.timer=setTimeout(() => this.show(this.index+1),config.slideInterval || 6500);
+      }
+      destroy() {
+        clearTimeout(this.timer);
+        [['pointerenter',this.onEnter],['pointerleave',this.onLeave],['focusin',this.onFocus],['focusout',this.onBlur],['keydown',this.onKey],['touchstart',this.onTouchStart],['touchend',this.onTouchEnd]].forEach(([name,fn]) => this.root.removeEventListener(name,fn));
+      }
+    }
+    function renderBento() {
+      const grid=$('#lab-bento');grid.replaceChildren();
+      (config.bento||[]).forEach(card=>{
+        const a=routeLink(card.route||'about','bento-card bento-'+card.kind);
+        if(card.path){a.dataset.routePath=card.path;a.href=languageURL(card.path);}
+        a.setAttribute('aria-label',local(card.title).replace(/\n/g,' ')+' — '+local(card.description));
+        if(card.image){const img=makeImage(card.image,local(card.imageAlt),false,card.position);img.className='bento-card-image';a.append(img);}
+        if(card.kind==='methods'){const mark=node('span','bento-icon');mark.setAttribute('aria-hidden','true');mark.innerHTML=icon('branch');a.append(mark);}
+        a.append(node('span','bento-kicker',local(card.kicker)),node('h3','',local(card.title)),node('p','bento-description',local(card.description)));
+        if(card.cta){const more=node('span','bento-more',local(card.cta));more.insertAdjacentHTML('beforeend',icon('arrow'));a.append(more);}
+        else{const arrow=node('span','bento-arrow');arrow.setAttribute('aria-hidden','true');arrow.innerHTML=icon('arrow');a.append(arrow);}
+        grid.append(a);
+      });
+    }
+    function renderNews() {
+      const manual = config.news.filter(story => story.url || config.routes.news?.enabled)
+        .map(story => ({ ...story, route: 'news', params: story.url ? {} : { story: story.id } }));
+      const stories = [...manual, ...(config.updates || [])];
+      const scrollLeft = newsGrid.scrollLeft;
+      const cards = stories.filter(story => story.url || config.routes[story.route]?.enabled).map(story => {
+        const title = local(story.title);
+        const article = node('article', 'news-card');
+        if (story.id) article.dataset.aclabRecord = story.id;
+        const link = node('a');
+        link.href = languageURL(story.url || config.routes[story.route].url, story.params || {});
+        const photo = node('span', 'news-image-wrap');
+        const image = makeImage(story.image || 'botanical', '', false, story.position || 'center');
+        image.className = 'news-image';
+        photo.append(image);
+
+        const body = node('div', 'news-body');
+        const meta = node('div', 'news-meta');
+        const categories = { funding: story.sample ? 'newsSampleFunding' : 'newsFunding', awards: 'newsAward', blog: 'newsBlog' };
+        meta.append(node('span', 'news-kind', local(story.category) || t(categories[story.route] || 'newsEyebrow')));
+        if (story.sample) meta.append(node('span', 'sample-label', t('sample')));
+        if (story.year) meta.append(node('span', '', String(story.year + (language === 'th' ? 543 : 0))));
+        if (story.date && /^\d{4}(?:-\d{2}){0,2}$/.test(story.date)) {
+          const iso = story.date.length === 4 ? story.date + '-01-01' : story.date.length === 7 ? story.date + '-01' : story.date;
+          const date = new Date(iso + 'T00:00:00Z');
+          if (!isNaN(date)) {
+            const options = { year: 'numeric', timeZone: 'UTC' };
+            if (story.date.length >= 7) options.month = 'short';
+            if (story.date.length === 10) options.day = 'numeric';
+            const time = node('time', '', new Intl.DateTimeFormat(language === 'th' ? 'th-TH' : 'en-GB', options).format(date));
+            time.dateTime = story.date;
+            meta.append(time);
+          }
+        }
+        const more = node('span', 'news-read', t('readStory'));
+        more.insertAdjacentHTML('beforeend', icon('arrow'));
+        body.append(meta, node('h3', '', title), node('p', 'news-summary', local(story.summary)), more);
+        link.append(photo, body);
+        article.append(link);
+        return article;
+      });
+      newsGrid.replaceChildren(...cards);
+      newsGrid.scrollLeft = scrollLeft;
+      $('#news').hidden = !cards.length;
+      paintNewsPause();
+      syncNewsControls();
+    }
+    function paintNewsPause() {
+      newsPause.innerHTML = icon(newsPaused ? 'play' : 'pause');
+      newsPause.setAttribute('aria-pressed', String(newsPaused));
+      newsPause.setAttribute('aria-label', t(newsPaused ? 'playNews' : 'pauseNews'));
+    }
+    function scheduleNews() {
+      clearTimeout(newsTimer);
+      if (!mainVisible || !newsVisible || newsPaused || newsHovered || document.hidden
+          || newsGrid.contains(document.activeElement) || $('#news-controls').hidden) return;
+      newsTimer = setTimeout(() => moveNews(1), 5600);
+    }
+    function syncNewsControls() {
+      $('#news-controls').hidden = newsGrid.scrollWidth - newsGrid.clientWidth < 2;
+      scheduleNews();
+    }
+    function moveNews(direction) {
+      const [first, second] = newsGrid.children;
+      if (!first || !second || $('#news-controls').hidden) return;
+      const stride = second.offsetLeft - first.offsetLeft;
+      const max = newsGrid.scrollWidth - newsGrid.clientWidth;
+      const current = newsGrid.scrollLeft;
+      const wrap = direction > 0 ? current >= max - 2 : current <= 2;
+      const target = wrap ? (direction > 0 ? 0 : max)
+        : Math.max(0, Math.min(max, (Math.round(current / stride) + direction) * stride));
+      newsGrid.scrollTo({ left: target, behavior: reducedMotion.matches || wrap ? 'instant' : 'smooth' });
+      scheduleNews();
+    }
+    function syncMainHeader() {
+      const shown = mainVisible && (window.scrollY > 96 || mainHeader.contains(document.activeElement) || $('#mobile-menu').open);
+      if (!shown && mainSite.classList.contains('nav-visible')) closeReward();
+      mainSite.classList.toggle('nav-visible', shown);
+      mainHeader.inert = !shown;
+    }
+    function updateTranslations() {
+      $$('[data-i18n]').forEach(el => el.textContent=t(el.dataset.i18n));
+      $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+      $$('[data-language]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.language===language)));
+      $('#pending-title').textContent=local(pendingLabel || config.routes.about.label);
+      document.documentElement.lang=language;
+      document.title=aclabCopy('inline', {"label-1": {"th": "The AC Lab · มหาวิทยาลัยขอนแก่น", "en": "The AC Lab · KhonKaen University"}})['label-1'][language];
+      const address=$('#contact-address');address.replaceChildren();
+      local(config.contact.address).split('\n').forEach((line,i) => {if(i)address.append(document.createElement('br'));address.append(i===0?node('b','',line):document.createTextNode(line));});
+      $('#contact-email').href='mailto:'+config.contact.email;$('#contact-email span').textContent=config.contact.email;
+      $('#pending-email').href='mailto:'+config.contact.email;
+      $('#map-link').href=safeURL(config.contact.mapLink);
+      if($('#campus-map').src!==config.contact.mapEmbed)$('#campus-map').src=safeURL(config.contact.mapEmbed);
+      $$('[data-route]').forEach(link => {
+        const route=config.routes[link.dataset.route];
+        if(route)link.href=languageURL(link.dataset.routePath || route.url);
+      });
+      document.dispatchEvent(new CustomEvent('aclab:language',{detail:{language}}));
+    }
+    function rebuild() {
+      const previous=carousels.map(c=>({index:c.index,paused:c.paused}));
+      carousels.forEach(c=>c.destroy());renderNavigation();renderSlides();renderBento();renderNews();updateTranslations();
+      carousels=[new Carousel('intro',$$('#welcome-media img')),new Carousel('hero',$$('.hero-slide'))];
+      carousels.forEach((c,i)=>{if(previous[i]){c.paused=previous[i].paused;c.show(previous[i].index);c.paintPause();}});
+    }
+    function writeLanguageURL(welcome=false) {
+      try {const u=new URL(window.ACLabSEOExport?.url || location.href);u.hash='';if(welcome){u.searchParams.delete('lang');u.searchParams.set('welcome','1');}else{u.searchParams.delete('welcome');u.searchParams.set('lang',language);}history.replaceState(null,'',u);}catch(_){}
+    }
+    function selectLanguage(lang) {
+      if(!['en','th'].includes(lang))return;
+      language=lang;try{localStorage.setItem('aclab.language',lang);}catch(_){}
+      rebuild();if(mainVisible)writeLanguageURL();
+    }
+    function enter(lang,focus=true) {
+      mainVisible=true;selectLanguage(lang);
+      $('#welcome').hidden=true;$('#main-site').hidden=false;$('.skip-link').hidden=false;writeLanguageURL();
+      window.scrollTo({top:0,behavior:'instant'});carousels.forEach(c=>c.schedule());
+      if(focus)$('#main-content').focus({preventScroll:true});
+      syncMainHeader();
+      syncNewsControls();
+      revealContent();
+    }
+    let revealObserver;
+    function revealContent() {
+      revealObserver?.disconnect();
+      if(reducedMotion.matches || !('IntersectionObserver' in window))return;
+      document.body.classList.add('motion-enabled');
+      revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('waiting');revealObserver.unobserve(entry.target);}}),{threshold:.08});
+      $$('.reveal').forEach(el=>{el.classList.add('waiting');revealObserver.observe(el);});
+    }
+    function closeDialog(id) {const d=$('#'+id);if(d.open)d.close();}
+    function showPending(label) {
+      closeDialog('mobile-menu');closeReward();pendingLabel=label;$('#pending-title').textContent=local(label);$('#pending-page').showModal();
+    }
+    document.addEventListener('click',e=>{
+      const enterButton=e.target.closest('[data-enter]');if(enterButton){enter(enterButton.dataset.enter);return;}
+      const languageButton=e.target.closest('[data-language]');if(languageButton){selectLanguage(languageButton.dataset.language);return;}
+      const close=e.target.closest('[data-close]');if(close){closeDialog(close.dataset.close);return;}
+      const a=e.target.closest('[data-route]');
+      if(a){
+        const route=config.routes[a.dataset.route];
+        if(!route?.enabled){e.preventDefault();showPending(route.label);}else closeDialog('mobile-menu');
+      }
+      if(!e.target.closest('.reward-nav'))closeReward();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReward(true);});
+    $('#open-menu').addEventListener('click',()=>{$('#mobile-menu').showModal();document.body.classList.add('menu-open');$('#open-menu').setAttribute('aria-expanded','true');});
+    $('#mobile-menu').addEventListener('close',()=>{document.body.classList.remove('menu-open');$('#open-menu').setAttribute('aria-expanded','false');syncMainHeader();});
+    $$('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)dialog.close();}}));
+    $('#back-welcome').addEventListener('click',()=>{
+      mainVisible=false;$('#main-site').hidden=true;$('#welcome').hidden=false;$('.skip-link').hidden=true;writeLanguageURL(true);window.scrollTo({top:0,behavior:'instant'});carousels.forEach(c=>c.schedule());$('[data-enter="'+language+'"]').focus({preventScroll:true});
+      syncMainHeader();
+      scheduleNews();
+    });
+    window.addEventListener('scroll', syncMainHeader, { passive: true });
+    mainHeader.addEventListener('focusout', () => requestAnimationFrame(syncMainHeader));
+    $('#news-prev').addEventListener('click', () => moveNews(-1));
+    $('#news-next').addEventListener('click', () => moveNews(1));
+    newsPause.addEventListener('click', () => { newsPaused = !newsPaused; paintNewsPause(); scheduleNews(); });
+    newsGrid.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') { newsHovered = true; scheduleNews(); }
+    });
+    newsGrid.addEventListener('pointerleave', () => { newsHovered = false; scheduleNews(); });
+    newsGrid.addEventListener('focusin', scheduleNews);
+    newsGrid.addEventListener('focusout', () => requestAnimationFrame(scheduleNews));
+    newsGrid.addEventListener('scroll', scheduleNews, { passive: true });
+    newsGrid.addEventListener('keydown', event => {
+      if (event.target !== newsGrid || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      moveNews(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        newsVisible = entry.intersectionRatio >= .35;
+        scheduleNews();
+      }, { threshold: .35 }).observe(newsGrid);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(syncNewsControls).observe(newsGrid);
+    document.addEventListener('visibilitychange', () => {
+      carousels.forEach(c => c.schedule());
+      scheduleNews();
+    });
+    reducedMotion.addEventListener('change', () => {
+      carousels.forEach(c => { c.paused = reducedMotion.matches; c.paintPause(); c.schedule(); });
+      newsPaused = reducedMotion.matches;
+      paintNewsPause();
+      scheduleNews();
+      if (mainVisible) revealContent();
+    });
+    $('#year').textContent=new Date().getFullYear();rebuild();syncMainHeader();
+    if(['en','th'].includes(params.get('lang')) && params.get('welcome')!=='1')enter(language,false);
+    // Python serves optional site.json overrides. The standalone HTML remains usable without Python.
+    if(['http:','https:'].includes(location.protocol)) {
+      window.ACLabData.load('site')
+        .then(data=>{
+          if(!data || typeof data!=='object')return;
+          ['introSlides','heroSlides','bento','news'].forEach(key=>{if(Array.isArray(data[key]))config[key]=data[key];});
+          if (Array.isArray(data.updates)) config.updates = data.updates;
+          ['media','contact'].forEach(key=>{if(data[key] && typeof data[key]==='object')Object.assign(config[key],data[key]);});
+          if(data.routes && typeof data.routes==='object')Object.keys(config.routes).forEach(key=>{if(data.routes[key])Object.assign(config.routes[key],data.routes[key]);});
+          if(Number.isFinite(data.slideInterval))config.slideInterval=Math.max(3000,data.slideInterval);
+          rebuild();if(mainVisible)revealContent();
+        }).catch(()=>{});
+    }
+  })();
+  </script>
+
+
+</body></html>
